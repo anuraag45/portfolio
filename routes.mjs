@@ -1,0 +1,50 @@
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { projects } from "./src/projects.ts";
+const base = readFileSync("dist/index.html", "utf8");
+const origin = process.env.SITE_URL?.replace(/\/$/, "") || "";
+const paths = ["/"];
+for (const [route, title, description, slug] of [
+  [
+    "",
+    "Anuraag Sharma | AI evaluation and backend engineering",
+    "I build backend systems and test how AI tools behave when the evidence is incomplete.",
+  ],
+  ["resume", "Résumé", "Education, experience and selected engineering work."],
+  ["404", "Page not found", "Return to the engineering portfolio."],
+  ...projects.map((p) => [
+    "work/" + p.slug,
+    p.name,
+    p.summary,
+    p.alt ? p.slug : null,
+  ]),
+]) {
+  const html = base
+    .replaceAll(
+      "Anuraag Sharma | AI evaluation and backend engineering",
+      route ? title + " | Anuraag Sharma" : title,
+    )
+    .replace(/Explore Anuraag[^"]+/, description)
+    .replace("/webbench.webp", origin + "/" + (slug || "webbench") + ".webp")
+    .replace(
+      "</head>",
+      '<meta property="og:description" content="' + description + '"></head>',
+    );
+  if (route && route !== "404") {
+    mkdirSync("dist/" + route, { recursive: true });
+    paths.push("/" + route + "/");
+  }
+  writeFileSync(
+    "dist/" +
+      (route === "404"
+        ? "404.html"
+        : (route ? route + "/" : "") + "index.html"),
+    html,
+  );
+}
+if (origin)
+  writeFileSync(
+    "dist/sitemap.xml",
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      paths.map((p) => "<url><loc>" + origin + p + "</loc></url>").join("") +
+      "</urlset>",
+  );

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node routes.mjs",
     "lint": "tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "@studio-freight/lenis": "^1.0.42",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.42.2",
