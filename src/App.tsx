@@ -111,7 +111,7 @@ function View({ p, full = false }: { p: Project; full?: boolean }) {
           {web && !full && tab === "Findings" && <h3>{p.title}</h3>}
           <p>
             {tab === "Findings"
-              ? "A simple lookup matched the learned router. Both missed the same 14 tasks. Seven failures came from invisible characters and seven from phrases like “no longer current”."
+              ? "A simple lookup matched the learned router on accuracy and modeled cost. Each missed 14 tasks. Seven failures came from invisible characters and seven from phrases like “no longer current”."
               : tab === "Product"
                 ? p.product
                 : p.tech}
@@ -152,8 +152,9 @@ function Research() {
       <p>
         For each layout I chose the tool with the best calibration record,
         breaking ties on cost. The policy used Basic 90 times, Markup 50 times
-        and Verify 100 times. It matched always using Verify on every held-out
-        outcome.
+        and Verify 100 times. The learned decision trees made the same number of
+        selections for each tool. Both routes used 840 modeled units and matched
+        the more expensive Verify path on every held-out outcome.
       </p>
       <p>
         At assumed prices of 1, 3 and 6 units, that adds up to 840 units against

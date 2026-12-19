@@ -33,7 +33,7 @@ export const projects = [
       "An inventory assistant can flag a shortage and draft a purchase. A person with the right permissions decides whether to place it.",
     product:
       "Find low stock, inspect a reorder quantity and confirm the purchase. Receiving the order is a separate decision. Only then does the stock count increase.",
-    tech: "The optional model receives a question and a tool list. PowerShell validates the selected tool and reads tenant records locally. A draft expires after three minutes. Confirmation checks permissions and compares current records with the snapshot.",
+    tech: "PowerShell validates the model’s tool choice. A draft expires after three minutes. Confirmation checks current access and compares records with the draft snapshot. PostgreSQL commits the order, stock change and audit record together.",
     flow: [
       "Question",
       "Tool selection",
@@ -41,11 +41,11 @@ export const projects = [
       "Draft",
       "Human confirmation",
       "Revalidation",
-      "Order write",
+      "PostgreSQL commit",
     ],
-    test: "The local suite passed 24 checks, including revoked permissions, a stale draft and a repeated confirmation. Provider doubles exercise invalid responses. The checks measure controls, not model accuracy.",
+    test: "Local Qwen2.5 1.5B passed 65 of 100 synthetic routing cases, including safe rejections. It got 16 of 17 stock movement questions right but only 1 of 17 low-stock questions. When I revoked a manager’s role after a real model draft, confirmation failed. Restoring access allowed one purchase, and retrying returned the same order.",
     limit:
-      "One process replaces a JSON file containing orders and stock. The audit chain is written separately, so an interrupted audit write can leave a gap. The order extension does not support PostgreSQL yet.",
+      "I ran 36 checks covering PostgreSQL transactions and application controls. Two competing sales left stock nonnegative, and a forced write failure rolled back the transaction. Serializing order writes protects the audit chain but limits throughput.",
     alt: "Local AegisERP operations screen filtering synthetic low-stock products",
   },
   {
@@ -57,18 +57,18 @@ export const projects = [
       "I built a local review queue for freight documents. Each extracted value sits beside the line it came from.",
     product:
       "Upload a PDF or scan. Compare the original with extracted freight, tax and totals. Correct a value or reject the document. The original extraction stays available after review.",
-    tech: "A FastAPI worker tries native text first and runs English OCR on pages without text. Rules and optional model output share the same checks for source lines, numbers and ambiguous values. Corrections are stored separately.",
+    tech: "PostgreSQL stores the file and processing state. Redis delivers job IDs. A worker tries native text first and runs English OCR on pages without text. Rules and optional model output share the same checks for source lines, numbers and ambiguous values. Corrections are stored separately.",
     flow: [
       "Signature check",
-      "SQLite queue",
+      "PostgreSQL + Redis",
       "Text or OCR",
       "Field validation",
-      "Owner review",
+      "Authorized review",
       "Decision history",
     ],
-    test: "Rules recovered 19 of 20 labeled values across nine synthetic documents, including two raster images. The missed origin was in a table with vertical separators. Every document still required review.",
+    test: "Across 120 synthetic documents, I scored 470 labeled values. Rules scored 77.9% F1, local Qwen2.5 1.5B row classification scored 26.9% and the combined pipeline scored 81.0%. Both model paths shared predictions. On 56 documents the model step failed, leaving the hybrid path with rules alone. The set included 20 raster documents.",
     limit:
-      "This small fixture set exercises failure handling. It gives little information about real scans. A quote can exist on the page and still belong to the wrong field. Live model extraction remains untested.",
+      "A real quote can answer the wrong question. On 12 new questions about the same two synthetic pages, the local model selected the expected evidence or abstained correctly 10 times. It once returned the total when asked for tax. That’s why I keep the original page beside the editable fields.",
     alt: "Synthetic freight invoice alongside source evidence and editable fields",
   },
   {
