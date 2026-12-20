@@ -42,7 +42,7 @@ for (const [route, title, description, slug] of [
       route ? title + " | Anuraag Sharma" : title,
     )
     .replace(/Explore Anuraag[^"]+/, description)
-    .replace("/webbench.webp", origin + "/" + (slug || "overview.png"))
+    .replace("/webbench.webp", origin + "/" + (slug || "portfolio.png"))
     .replace(
       "</head>",
       '<meta property="og:description" content="' +
