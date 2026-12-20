@@ -123,7 +123,7 @@ function Case({ p }: { p: Project }) {
       <div className="links">
         {p.live && (
           <a href={p.live}>
-            {p === trace ? "Interactive incident replay" : p === web ? "Public preview · may need time to start" : "Open live app"} ↗
+            {p === trace ? "Interactive incident replay" : p === web ? "Public preview · may need time to start" : "Open sign-in page"} ↗
           </a>
         )}
         {!p.source && !p.live && <small>Private implementation · local demonstration</small>}

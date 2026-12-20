@@ -90,7 +90,7 @@ export const projects: Project[] = [
     field: "Developer tooling",
     title: "Which promised checks appear in the walkthrough?",
     summary:
-      "I cross-check coding agents’ completion reports against their plans and unfinished tasks.",
+      "I compare an agent’s report with its plan and open tasks. My offline check lists command mentions and always requires human review.",
     product:
       "A reviewer sees a verdict and issues ranked by severity. An optional Git hook can use that verdict before a push.",
     tech: "I compare the plan, task checklist and walkthrough. A deterministic pass looks for mentions of planned commands in the walkthrough, then an LLM applies a review rubric. Separate rules constrain the final verdict.",
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     summary:
       "I paired ticket creation with inventory checks so concurrent bookings compete for the same seats.",
     product:
-      "Attendees reserve tickets and present a QR code at admission. A waitlist tracks interest after an event sells out.",
+      "The booking API handles reservations, check-in and a waitlist. I tested the backend separately from the public sign-in page.",
     tech: "The TypeScript API locks the event and checks availability inside a PostgreSQL transaction. Role checks separate admission from account actions.",
     flow: [
       "Lock event",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     ],
     test: "The backend test scenarios include competing last-seat requests, repeated cancellation and cancellation during check-in. Ownership checks cover the person opening the ticket.",
     limit:
-      "Joining the waitlist reserves no inventory. Returning buyers still compete at checkout.",
+      "I tested the API against a disposable database. The public site requires sign-in. Joining the waitlist reserves no inventory.",
     live: "https://rangarangg.vercel.app/",
     image: "rangarang.webp",
     alt: "Rangarang attendee sign-in page",
@@ -129,16 +129,15 @@ export const projects: Project[] = [
     field: "Browser vision",
     title: "Two ways to read a label",
     summary:
-      "I combined in-browser OCR and barcode lookup for comparing packaged foods.",
+      "I built a browser label reader with OCR, barcode lookup and preset food comparisons.",
     product:
-      "Scan a barcode or photograph an ingredient list. The comparison view brings product information together for inspection.",
+      "In the local build I can scan a barcode or photograph an ingredient list. The comparison view uses preset product pairs.",
     tech: "Tesseract.js runs OCR in the browser. A separate camera path uses html5-qrcode and can look up a barcode through Open Food Facts.",
     flow: ["Photo or code", "OCR or lookup", "Parse label", "Compare"],
     test: "Manual barcode entry gives the user a way past a failed camera read.",
     limit:
-      "A misread label or stale catalog entry can change the comparison. Check the package for ingredients.",
+      "The hosted scanner route was unavailable when I checked. In the source build, OCR errors and missing catalog values can affect the experimental score. Check the package directly.",
     source: github + "BiteLens",
-    live: "https://bitelenss.vercel.app",
   },
   {
     slug: "love-the-spices",
@@ -152,7 +151,7 @@ export const projects: Project[] = [
     flow: ["Cart", "Validate", "Read prices", "Recalculate", "Order"],
     test: "The browser can display a quote, but the server uses its own product records for the order lines.",
     limit:
-      "The catalog can change between browsing and submission. The checkout price depends on the latest server data.",
+      "The server uses one price per product. Package options have no separate price or inventory record. SMS sign-in has no delivery adapter.",
     source: github + "Love-the-Spices",
   },
 ];
