@@ -131,12 +131,13 @@ export const projects: Project[] = [
     summary:
       "I built a browser label reader with OCR, barcode lookup and preset food comparisons.",
     product:
-      "In the local build I can scan a barcode or photograph an ingredient list. The comparison view uses preset product pairs.",
+      "Scan a barcode or upload a label for browser OCR. The comparison view uses preset product pairs.",
     tech: "Tesseract.js runs OCR in the browser. A separate camera path uses html5-qrcode and can look up a barcode through Open Food Facts.",
     flow: ["Photo or code", "OCR or lookup", "Parse label", "Compare"],
     test: "Manual barcode entry gives the user a way past a failed camera read.",
     limit:
-      "The hosted scanner route was unavailable when I checked. In the source build, OCR errors and missing catalog values can affect the experimental score. Check the package directly.",
+      "OCR errors and missing catalog values can affect the experimental score. Check the package directly.",
+    live: "https://bitelenss.vercel.app/scan",
     source: github + "BiteLens",
   },
   {
