@@ -146,8 +146,7 @@ export function ForgeStudy() {
       </table>
       <p>
         One local run processed 1,000 fixtures in 11 seconds. Two concurrent
-        runs reached a combined 147.5 cases per second. My backend suite passed
-        32 tests with 87% statement coverage.
+        fixture runs reached a combined 147.5 cases per second. The fixture provider copies a reference answer or returns a preset miss based on the case ID. These runs measure scheduling and scoring. Token counts and costs are simulated.
       </p>
       <h3>Live inference</h3>
       <p>
@@ -223,11 +222,10 @@ export function TraceStudy() {
         points. The exact McNemar test gave p = 1.0. I found no measurable
         improvement.
       </p>
-      <h3>Gemini evaluation in progress</h3>
+      <h3>Gemini development checkpoint</h3>
       <p>
         The published checkpoint contains 401 of 1,155 planned development
-        responses. All 48 HTTP 503 failures across 449 attempts recovered. I
-        have no final LLM comparison or held-out scores yet.
+        responses. The ledger also records 48 transient HTTP 503 failures and one smoke test. Development paused at the daily limit. No held-out run had started at this checkpoint.
       </p>
       <div className="links">
         <a href="https://github.com/anuraag45/tracepilot/blob/main/research/protocol.json">

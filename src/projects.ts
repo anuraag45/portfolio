@@ -31,7 +31,7 @@ export const projects = [
       "An inventory assistant can flag a shortage and draft a purchase. A person with the right permissions decides whether to place it.",
     product:
       "Find low stock, inspect a reorder quantity and confirm the purchase. Receiving the order is a separate decision. Only then does the stock count increase.",
-    tech: "PowerShell validates the model’s tool choice. A draft expires after three minutes. Confirmation checks current access and compares records with the draft snapshot. PostgreSQL commits the order, stock change and audit record together.",
+    tech: "PowerShell validates the model’s tool choice. A draft expires after three minutes. Confirmation checks current access and compares records with the draft snapshot. Each write and its audit record commit together in PostgreSQL. Confirming a purchase leaves stock unchanged until receipt.",
     flow: [
       "Question",
       "Tool selection",
@@ -51,7 +51,7 @@ export const projects = [
     name: "DocFlow Logistics",
     title: "Can a reviewer trace a number back to the page?",
     summary:
-      "I built a local review queue for freight documents. Each extracted value sits beside the line it came from.",
+      "I reconstructed a freight document review queue. Combined field F1 fell from 100% on familiar layouts to 76.8% on 16 new documents.",
     product:
       "Upload a PDF or scan. Compare the original with extracted freight, tax and totals. Correct a value or reject the document. The original extraction stays available after review.",
     tech: "PostgreSQL stores the file and processing state. Redis delivers job IDs. A worker tries native text first and runs English OCR on pages without text. Rules and optional model output share the same checks for source lines, numbers and ambiguous values. Corrections are stored separately.",
@@ -68,24 +68,6 @@ export const projects = [
       "The same 120 documents contain only a few layouts. On 16 independent documents, the combined pipeline scored 76.8% F1. One scan turned a weight of 15 t into 151. A reviewer needs to see the page, even when a value matches the OCR text.",
     alt: "Synthetic freight invoice alongside source evidence and editable fields",
   },
-  {
-    slug: "whatsapp-automation",
-    name: "WhatsApp Automation",
-    title: "When should a conversation reach a person?",
-    summary:
-      "I connected WhatsApp support questions and order capture to a human handoff workflow.",
-    product:
-      "A customer can ask a routine question and continue in the same conversation when a person needs to step in.",
-    tech: "The Node.js integration uses WhatsApp Business webhooks and Gemini. The design checks signed deliveries before processing a message and keeps conversation state across turns.",
-    flow: [
-      "Webhook",
-      "Signature check",
-      "Conversation context",
-      "Reply or handoff",
-    ],
-    test: "The important failure case is a repeated delivery during escalation. Processing the same event twice could create duplicate work. My design tracks deliveries before routing a message.",
-    limit:
-      "This account draws on my project history. I have no public test run or delivery metrics to share. Client messages and screenshots stay private.",
-  },
+
 ];
 export type Project = (typeof projects)[number];

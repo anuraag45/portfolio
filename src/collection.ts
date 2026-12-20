@@ -17,7 +17,7 @@ export interface Project {
   live?: string;
 }
 const github = "https://github.com/anuraag45/";
-const [web, erp, doc, chat] = existing;
+const [web, erp, doc] = existing;
 export const projects: Project[] = [
   {
     slug: "evalforge",
@@ -88,12 +88,12 @@ export const projects: Project[] = [
     slug: "meridian",
     name: "Meridian",
     field: "Developer tooling",
-    title: "Did the agent run the checks it promised?",
+    title: "Which promised checks appear in the walkthrough?",
     summary:
       "I cross-check coding agents’ completion reports against their plans and unfinished tasks.",
     product:
       "A reviewer sees a verdict and issues ranked by severity. An optional Git hook can use that verdict before a push.",
-    tech: "I compare the plan, task checklist and walkthrough. A deterministic pass looks for evidence of verification commands, then an LLM applies a review rubric. Separate rules constrain the final verdict.",
+    tech: "I compare the plan, task checklist and walkthrough. A deterministic pass looks for mentions of planned commands in the walkthrough, then an LLM applies a review rubric. Separate rules constrain the final verdict.",
     flow: ["Plan", "Checklist", "Walkthrough", "Evidence checks", "Verdict"],
     test: "A missing plan removes the basis for approval. An unchecked task blocks approval even if the model reads the walkthrough favorably.",
     limit:
@@ -116,34 +116,12 @@ export const projects: Project[] = [
       "Issue booking",
       "Commit",
     ],
-    test: "I used competing last-seat requests, repeated cancellation and cancellation during check-in as test cases. Ownership checks cover the person opening the ticket.",
+    test: "The backend test scenarios include competing last-seat requests, repeated cancellation and cancellation during check-in. Ownership checks cover the person opening the ticket.",
     limit:
       "Joining the waitlist reserves no inventory. Returning buyers still compete at checkout.",
     live: "https://rangarangg.vercel.app/",
     image: "rangarang.webp",
     alt: "Rangarang attendee sign-in page",
-  },
-  {
-    ...chat,
-    field: "Messaging systems",
-    product:
-      "I designed multilingual support and order capture so a customer can continue in the same conversation when a person takes over.",
-  },
-  {
-    slug: "mushroom-classifier",
-    name: "Mushroom Classifier",
-    field: "Computer vision",
-    title: "What influenced the prediction?",
-    summary:
-      "I paired species predictions with Grad-CAM heatmaps in an image classification app.",
-    product:
-      "Upload an image in Streamlit to inspect a species prediction and a heatmap of the regions that influenced it.",
-    tech: "The training code supports a custom CNN, MobileNetV2 and EfficientNet-B2. I keep model weights outside the application repository and load them from Hugging Face.",
-    flow: ["Image", "Preprocess", "Classifier", "Grad-CAM", "Overlay"],
-    test: "I use the overlay to inspect whether a prediction depends on the subject or on background features.",
-    limit:
-      "A heatmap cannot establish identification or safety. Never use this classifier to decide whether a mushroom is safe to eat.",
-    source: github + "mushroom-classifier",
   },
   {
     slug: "bitelens",
@@ -176,42 +154,5 @@ export const projects: Project[] = [
     limit:
       "The catalog can change between browsing and submission. The checkout price depends on the latest server data.",
     source: github + "Love-the-Spices",
-  },
-  {
-    slug: "interview-audio",
-    name: "Interview Copilot",
-    field: "Streaming audio prototype",
-    title: "Where does a speaking turn end?",
-    summary:
-      "I explored how to reconcile live transcripts before sending a question to a language model.",
-    product:
-      "The experimental desktop application streams speech and maintains conversational context across turns.",
-    tech: "An audio worker and shared ring buffer feed transcription. A reconciliation step processes partial speech before the model orchestrator handles it.",
-    flow: ["Audio buffer", "Transcription", "Reconcile turns", "Model routing"],
-    test: "The reconciler treats brief acknowledgements separately so a short interjection can be distinguished from a new question.",
-    limit:
-      "The project is experimental. I have no measured end-to-end latency or transcription accuracy to report.",
-    source: github + "I-love-Interviews",
-  },
-  {
-    slug: "gmb",
-    name: "GMB Admissions",
-    field: "Interactive forms",
-    title: "Which schemes should an applicant check?",
-    summary: "I built a scholarship eligibility wizard for an admissions site.",
-    product:
-      "Students can narrow the available schemes and move from eligibility questions into an application enquiry.",
-    tech: "I separated the TypeScript eligibility configuration from the React wizard so the same rules can drive the questions and results.",
-    flow: [
-      "Applicant inputs",
-      "Eligibility rules",
-      "Scheme matches",
-      "Enquiry",
-    ],
-    test: "The wizard passes the application action to its parent, keeping the form independent of the scholarship configuration.",
-    limit:
-      "A match is a starting point for applicants. The institution makes the final decision.",
-    source: github + "gmb",
-    live: "https://gmbb.vercel.app",
   },
 ];

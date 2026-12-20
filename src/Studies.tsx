@@ -44,7 +44,7 @@ export function Research() {
     <>
       <h3>When is a cheaper route worth it?</h3>
       <p>
-        For each layout I chose the tool with the best calibration record,
+        The 240 held-out tasks reuse layout families. This tests new records within familiar structures. For each layout I chose the tool with the best calibration record,
         breaking ties on cost. The policy used Basic 90 times, Markup 50 times
         and Verify 100 times. The learned decision trees made the same number of
         selections for each tool. Both routes matched the more expensive Verify
@@ -188,12 +188,6 @@ export function Resume() {
       <p>AI evaluation and backend engineering · Ahmedabad, India</p>
       <button data-print="">Print or save PDF</button>
       <h2>Experience</h2>
-      <p>
-        Freelance development · 2025
-        <br />
-        WhatsApp Business integrations, conversational support and logistics
-        document workflows.
-      </p>
       <p>
         Alphatech Automation · June – July 2025
         <br />

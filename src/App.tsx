@@ -51,7 +51,7 @@ function Home() {
           <Read p={evalforge} />
           <div className="measurement">
             <strong>
-              1,000 cases <i>/</i> 11 s
+              1,000 fixtures <i>/</i> 11 s
             </strong>
             <small>Local fixture run</small>
           </div>
@@ -81,7 +81,7 @@ function Home() {
       </section>
       <section className="selected">
         <h2>Selected engineering work</h2>
-        {projects.slice(3, 6).map((p) => (
+        {projects.slice(3, 7).map((p) => (
           <div className="item" key={p.slug}>
             <div>
               <small>{p.field}</small>
@@ -102,7 +102,7 @@ function Home() {
       </section>
       <section className="archive">
         <h2>Project archive</h2>
-        {projects.slice(6).map((p) => (
+        {projects.slice(7).map((p) => (
           <a className="entry" href={link(p)} key={p.slug}>
             <strong>{p.name}</strong>
             <small>{p.field}</small>
@@ -123,9 +123,10 @@ function Case({ p }: { p: Project }) {
       <div className="links">
         {p.live && (
           <a href={p.live}>
-            {p === trace ? "Interactive incident replay" : "Open live app"} ↗
+            {p === trace ? "Interactive incident replay" : p === web ? "Public preview · may need time to start" : "Open live app"} ↗
           </a>
         )}
+        {!p.source && !p.live && <small>Private implementation · local demonstration</small>}
         {p.source && <a href={p.source}>GitHub repository ↗</a>}
       </div>
       {p === evalforge ? (
