@@ -35,14 +35,7 @@ root.addEventListener("click", (event) => {
     .closest(".switch")
     ?.querySelectorAll("button")
     .forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
-  if (button.dataset.view) {
-    button
-      .closest(".view")!
-      .querySelectorAll<HTMLElement>("[data-panel]")
-      .forEach((el) => {
-        el.hidden = el.dataset.panel !== button.dataset.view;
-      });
-  } else if (button.dataset.policy !== undefined) {
+  if (button.dataset.policy !== undefined) {
     const i = Number(button.dataset.policy);
     const [label, total] = policies[i];
     const plot = button.closest(".plot")!;

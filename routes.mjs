@@ -18,7 +18,7 @@ for (const [route, title, description, slug] of [
   [
     "",
     "Anuraag Sharma | AI evaluation and backend engineering",
-    "I build backend systems and test how AI tools behave when the evidence is incomplete.",
+    "I build web apps, backend systems, and tools that put AI to the test.",
   ],
   ["resume", "Résumé", "Education, experience and selected engineering work."],
   ["404", "Page not found", "Return to the engineering portfolio."],

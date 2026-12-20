@@ -248,7 +248,7 @@ export const EDUCATION_DATA: EducationItem[] = [
 ];
 
 export const CONTACT_DATA = {
-  email: 'anuraagsharma06@gmail.com',
+  email: 'anuraagsharma08@gmail.com',
   github: 'https://github.com/anuraag45',
   linkedin: 'https://linkedin.com/in/anuraag-sharma-ce',
   location: 'Ahmedabad, Gujarat, India'

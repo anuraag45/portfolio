@@ -51,20 +51,16 @@ nav,
 .brand,
 .row,
 .links,
-.compact,
 footer,
-.intro,
-#about {
+.intro {
   display: flex;
   align-items: center;
   gap: 24px;
 }
 header,
 .row,
-.compact,
 footer,
-.intro,
-#about {
+.intro {
   justify-content: space-between;
 }
 header,
@@ -125,8 +121,6 @@ p {
   line-height: 1.65;
 }
 .view,
-.compact,
-#about,
 footer {
   border-top: 1px solid var(--line);
 }
@@ -137,7 +131,7 @@ footer {
   gap: 32px;
 }
 .wide,
-main > .view {
+.case-intro {
   display: grid;
   grid-template-columns: 42% 51%;
   justify-content: space-between;
@@ -146,19 +140,14 @@ main > .view {
 }
 small,
 .plot,
-.compact span,
 .flow {
   font:
     14px/1.5 Consolas,
     monospace;
   color: var(--blue);
 }
-.copy > small {
-  display: block;
-  margin-bottom: 12px;
-}
-.wide h2,
-.wide h1 {
+
+.wide h2 {
   font-size: clamp(50px, 5vw, 76px);
 }
 .switch {
@@ -287,18 +276,8 @@ img {
 .compact {
   padding: 34px 0;
 }
-.compact h2,
-#about h2 {
+.compact h2 {
   font-size: clamp(26px, 2.45vw, 39px);
-}
-#about {
-  padding: 74px 0;
-  align-items: start;
-}
-#about p {
-  width: 60%;
-  max-width: 660px;
-  font-size: 21px;
 }
 footer {
   padding: 36px 0;
@@ -335,7 +314,7 @@ article button {
     font-size: 0;
   }
   .wide,
-  main > .view {
+  .case-intro {
     grid-template-columns: 1fr;
     gap: 34px;
   }
@@ -345,12 +324,10 @@ article button {
   .pair .visual {
     order: 0;
   }
-  .intro,
-  #about {
+  .intro {
     display: block;
   }
-  .intro p,
-  #about p {
+  .intro p {
     width: 100%;
     margin-top: 18px;
     max-width: 540px;
@@ -358,16 +335,8 @@ article button {
   .intro h1 {
     font-size: 8.9vw;
   }
-  .copy p {
-    max-width: 660px;
-  }
   .visual {
     max-width: 680px;
-  }
-  .compact {
-    align-items: start;
-    flex-direction: column;
-    gap: 10px;
   }
 }
 @media (max-width: 560px) {
@@ -397,7 +366,7 @@ article button {
   }
   .view,
   .wide,
-  main > .view {
+  .case-intro {
     padding: 30px 0;
   }
   .switch {
@@ -429,15 +398,11 @@ article button {
     padding: 0;
   }
   p,
-  article p,
-  #about p {
+  article p {
     font-size: 16px;
   }
   footer {
     flex-wrap: wrap;
-  }
-  #about {
-    padding: 40px 0;
   }
   .plot svg {
     margin: 16px 0;
@@ -485,4 +450,23 @@ article button {
 }
 .evidence-results td:last-child {
   color: var(--blue);
+}
+
+.copy h1 + p,
+.copy h2 + p {
+  margin-top: 16px;
+}
+.copy p {
+  max-width: 62ch;
+}
+.project-link {
+  color: var(--blue);
+}
+.case-intro.text-only {
+  display: block;
+}
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
 }

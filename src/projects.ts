@@ -2,7 +2,6 @@ export const projects = [
   {
     slug: "webbench",
     name: "WebBench",
-    area: "Retrieval benchmarking",
     title: "Which retrieval tool should an agent trust?",
     summary:
       "I built a benchmark that checks whether a retrieval tool found the right answer and can point to the source that proves it.",
@@ -27,7 +26,6 @@ export const projects = [
   {
     slug: "aegiserp",
     name: "AegisERP",
-    area: "Controlled tool use",
     title: "What should a model be allowed to change?",
     summary:
       "An inventory assistant can flag a shortage and draft a purchase. A person with the right permissions decides whether to place it.",
@@ -51,7 +49,6 @@ export const projects = [
   {
     slug: "docflow",
     name: "DocFlow Logistics",
-    area: "Document intelligence",
     title: "Can a reviewer trace a number back to the page?",
     summary:
       "I built a local review queue for freight documents. Each extracted value sits beside the line it came from.",
@@ -72,33 +69,8 @@ export const projects = [
     alt: "Synthetic freight invoice alongside source evidence and editable fields",
   },
   {
-    slug: "rangarang",
-    name: "Rangarang",
-    area: "Booking concurrency",
-    title: "Who gets the last seat?",
-    summary:
-      "I paired seat reservations with booking creation so two buyers competing for the same inventory cannot both take the last seat.",
-    product:
-      "Browse events, reserve a group ticket and present its QR code at admission. A waitlist lets people track sold-out events without reserving inventory.",
-    tech: "The TypeScript API checks inventory inside a PostgreSQL transaction. Reading availability earlier in the browser would leave time for another buyer to take the seats.",
-    flow: [
-      "Sign in",
-      "Lock event",
-      "Check capacity",
-      "Reserve seats",
-      "Create booking",
-      "Commit",
-    ],
-    test: "The project test report covers simultaneous last-seat requests, duplicate cancellation and a cancellation racing a check-in. It also checks that a ticket belongs to the person opening it.",
-    limit:
-      "A waitlist entry gives no guarantee of a seat. Returning buyers still compete through the same booking transaction.",
-    live: "https://rangarangg.vercel.app/",
-    alt: "Rangarang attendee sign-in screen",
-  },
-  {
     slug: "whatsapp-automation",
     name: "WhatsApp Automation",
-    area: "Conversation workflows",
     title: "When should a conversation reach a person?",
     summary:
       "I connected WhatsApp support questions and order capture to a human handoff workflow.",

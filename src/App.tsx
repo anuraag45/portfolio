@@ -48,74 +48,37 @@ function Flow({ p }: { p: Project }) {
     </ol>
   );
 }
-function View({ p, full = false }: { p: Project; full?: boolean }) {
-  const web = p === projects[0];
-  const tabs = web
-    ? ["Findings", "Product", "Engineering"]
-    : ["Product", "Engineering"];
+function ProjectImage({ p, eager = false }: { p: Project; eager?: boolean }) {
+  if (!p.alt) return null;
   return (
-    <section className={"view " + (web ? "wide" : "")} aria-label={p.name}>
+    <div className="visual">
+      <img
+        loading={eager ? "eager" : "lazy"}
+        src={"/" + p.slug + ".webp"}
+        alt={p.alt}
+      />
+    </div>
+  );
+}
+
+function ProjectPreview({ p }: { p: Project }) {
+  const web = p === projects[0];
+  return (
+    <section className={"view " + (web ? "wide" : p.alt ? "" : "compact")}>
       <div className="copy">
-        <small>{p.area}</small>
-        {full ? (
-          <h1>{p.name}</h1>
-        ) : (
-          <h2>
-            <a href={link(p)}>{p.name}</a>
-          </h2>
-        )}
-        <div
-          className="switch"
-          role="group"
-          aria-label={p.name + " perspective"}
-        >
-          {tabs.map((t) => (
-            <button key={t} aria-pressed={tabs[0] === t} data-view={t}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <div aria-live="polite">
-          {tabs.map((tab, i) => (
-            <div key={tab} data-panel={tab} hidden={i !== 0}>
-              {web && !full && tab === "Findings" && <h3>{p.title}</h3>}
-              <p>
-                {tab === "Findings"
-                  ? "A simple lookup matched the learned router on accuracy and modeled cost. Each missed 14 tasks. Seven failures came from invisible characters and seven from phrases like “no longer current”."
-                  : tab === "Product"
-                    ? p.product
-                    : p.tech}
-              </p>
-            </div>
-          ))}
-        </div>
+        <h2>{p.name}</h2>
+        <p>{p.summary}</p>
         <div className="links">
-          {!full && (
-            <a className="primary" href={link(p)}>
-              Read case study <span>→</span>
-            </a>
-          )}
-          {p.live && <a href={p.live}>Live app ↗</a>}
-          {p.source && <a href={p.source}>GitHub ↗</a>}
+          <a
+            className={web ? "primary" : "project-link"}
+            href={link(p)}
+            aria-label={"Read the " + p.name + " case study"}
+          >
+            Read case study <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
-      {tabs.map((tab, i) => (
-        <div className="visual" key={tab} data-panel={tab} hidden={i !== 0}>
-          {tab === "Findings" ? (
-            <Findings />
-          ) : tab === "Engineering" || !p.alt ? (
-            <Flow p={p} />
-          ) : (
-            <a href={"/" + p.slug + ".webp"}>
-              <img
-                loading={full && !web ? "eager" : "lazy"}
-                src={"/" + p.slug + ".webp"}
-                alt={p.alt}
-              />
-            </a>
-          )}
-        </div>
-      ))}
+      {web ? <Findings /> : <ProjectImage p={p} />}
     </section>
   );
 }
@@ -256,12 +219,28 @@ function ExtractionStudy() {
   );
 }
 function Case({ p }: { p: Project }) {
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
-      <View p={p} full />
+      <section
+        className={p.alt ? "view case-intro" : "view case-intro text-only"}
+      >
+        <div className="copy">
+          <h1>{p.name}</h1>
+          <p>{p.product}</p>
+          {p.live && (
+            <div className="links">
+              <a className="primary" href={p.live}>
+                Open live app ↗
+              </a>
+              <a href={p.source}>View source ↗</a>
+            </div>
+          )}
+        </div>
+        <ProjectImage p={p} eager />
+      </section>
       <article>
         <h2>{p.title}</h2>
-        <p>{p.summary}</p>
         <h3>How it works</h3>
         <p>{p.tech}</p>
         <Flow p={p} />
@@ -272,9 +251,7 @@ function Case({ p }: { p: Project }) {
         {p.slug === "docflow" && <ExtractionStudy />}
         <h3>Limits</h3>
         <p>{p.limit}</p>
-        <a href={link(projects[(projects.indexOf(p) + 1) % 5])}>
-          Next project · {projects[(projects.indexOf(p) + 1) % 5].name} →
-        </a>
+        <a href={link(next)}>Next project · {next.name} →</a>
       </article>
     </>
   );
@@ -285,33 +262,20 @@ function Home() {
       <div className="intro">
         <h1>Anuraag Sharma</h1>
         <p>
-          I build backend systems and test how AI tools behave when the evidence
-          is incomplete.
+          I build web apps, backend systems, and tools that put AI to the test.
         </p>
       </div>
       <div id="work">
-        <View p={projects[0]} />
+        <ProjectPreview p={projects[0]} />
         <div className="pair">
           {projects.slice(1, 3).map((p) => (
-            <View key={p.slug} p={p} />
+            <ProjectPreview key={p.slug} p={p} />
           ))}
         </div>
         {projects.slice(3).map((p) => (
-          <a className="compact" key={p.slug} href={link(p)}>
-            <h2>{p.name}</h2>
-            <span>{p.area} ↗</span>
-          </a>
+          <ProjectPreview key={p.slug} p={p} />
         ))}
       </div>
-      <section id="about">
-        <h2>About</h2>
-        <p>
-          I’m a computer engineering student at Indus University in Ahmedabad,
-          graduating in 2027. I came to backend engineering through web
-          applications and industrial automation. These days I’m most interested
-          in how to tell when a system made the wrong call.
-        </p>
-      </section>
     </>
   );
 }
@@ -339,7 +303,7 @@ function Resume() {
         Web applications intern
       </p>
       <h2>Selected projects</h2>
-      {projects.slice(0, 4).map((p) => (
+      {projects.map((p) => (
         <p key={p.slug}>
           <a href={link(p)}>{p.name}</a> — {p.summary}
         </p>
@@ -377,7 +341,6 @@ export default function App({ path }: { path: string }) {
         </a>
         <nav>
           <a href="/#work">Work</a>
-          <a href="/#about">About</a>
           <a href="#contact">Contact</a>
           <a href="/resume/">Résumé ↗</a>
         </nav>
@@ -397,10 +360,11 @@ export default function App({ path }: { path: string }) {
         )}
       </main>
       <footer id="contact">
-        <a href="mailto:anuraagsharma06@gmail.com">
-          anuraagsharma06@gmail.com ↗
-        </a>
-        <a href="https://github.com/anuraag45">GitHub ↗</a>
+        <a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a>
+        <div className="social-links">
+          <a href="https://www.linkedin.com/in/anuraag-sharma/">LinkedIn ↗</a>
+          <a href="https://github.com/anuraag45">GitHub ↗</a>
+        </div>
       </footer>
     </>
   );
