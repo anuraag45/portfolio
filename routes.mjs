@@ -1,8 +1,19 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { projects } from "./src/projects.ts";
 const base = readFileSync("dist/index.html", "utf8");
 const origin = process.env.SITE_URL?.replace(/\/$/, "") || "";
 const paths = ["/"];
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: null },
+  appType: "custom",
+  optimizeDeps: { noDiscovery: true },
+});
+const { default: App } = await server.ssrLoadModule("/src/App.tsx");
+await server.close();
+
 for (const [route, title, description, slug] of [
   [
     "",
@@ -18,7 +29,13 @@ for (const [route, title, description, slug] of [
     p.alt ? p.slug : null,
   ]),
 ]) {
+  const path = route ? "/" + route : "";
+  const markup = renderToStaticMarkup(createElement(App, { path }));
   const html = base
+    .replace(
+      '<div id="root"></div>',
+      () => '<div id="root" data-route="' + path + '">' + markup + "</div>",
+    )
     .replaceAll(
       "Anuraag Sharma | AI evaluation and backend engineering",
       route ? title + " | Anuraag Sharma" : title,

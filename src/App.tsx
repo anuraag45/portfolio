@@ -1,35 +1,8 @@
-import { useState } from "react";
+import { policies, notes, outcomePaths } from "./chart";
 import { projects, type Project } from "./projects";
-import "@fontsource-variable/manrope/index.css";
-import "./archive.css";
-
-const path = location.pathname.replace(/\/+$/, "");
 const link = (p: Project) => "/work/" + p.slug + "/";
-const selected = projects.find((p) => link(p) === path + "/");
-const resume = path === "/resume";
-const policies = [
-  ["Evidence", 226],
-  ["Learned", 226],
-  ["First listed", 159],
-] as const;
-
-// Draw all outcomes with two compound paths instead of 480 SVG elements.
-function outcomePaths(total: number) {
-  let solved = "";
-  let missed = "";
-  for (let i = 0; i < 240; i++) {
-    const x = (i % 30) * 16;
-    const y = Math.floor(i / 30) * 20;
-    if (i < total) {
-      solved += `M${x + 2} ${y + 2}h9q1 0 1 1v13q0 1-1 1h-9q-1 0-1-1v-13q0-1 1-1z`;
-    } else {
-      missed += `M${x + 2} ${y + 4}l9 11m0-11l-9 11`;
-    }
-  }
-  return { solved, missed };
-}
 function Findings() {
-  const [index, set] = useState(0);
+  const index = 0;
   const [label, total] = policies[index];
   const { solved, missed } = outcomePaths(total);
   return (
@@ -57,20 +30,12 @@ function Findings() {
       </div>
       <div className="switch" role="group" aria-label="Routing policy">
         {policies.map(([s], i) => (
-          <button key={s} aria-pressed={index === i} onClick={() => set(i)}>
+          <button key={s} aria-pressed={index === i} data-policy={i}>
             {s}
           </button>
         ))}
       </div>
-      <small>
-        {
-          [
-            "Use calibration results for each layout.",
-            "Use a decision tree trained for each tool.",
-            "Choose the first option after shuffling.",
-          ][index]
-        }
-      </small>
+      <small>{notes[index]}</small>
     </div>
   );
 }
@@ -85,7 +50,9 @@ function Flow({ p }: { p: Project }) {
 }
 function View({ p, full = false }: { p: Project; full?: boolean }) {
   const web = p === projects[0];
-  const [tab, set] = useState(web ? "Findings" : "Product");
+  const tabs = web
+    ? ["Findings", "Product", "Engineering"]
+    : ["Product", "Engineering"];
   return (
     <section className={"view " + (web ? "wide" : "")} aria-label={p.name}>
       <div className="copy">
@@ -102,24 +69,25 @@ function View({ p, full = false }: { p: Project; full?: boolean }) {
           role="group"
           aria-label={p.name + " perspective"}
         >
-          {(web
-            ? ["Findings", "Product", "Engineering"]
-            : ["Product", "Engineering"]
-          ).map((t) => (
-            <button key={t} aria-pressed={tab === t} onClick={() => set(t)}>
+          {tabs.map((t) => (
+            <button key={t} aria-pressed={tabs[0] === t} data-view={t}>
               {t}
             </button>
           ))}
         </div>
-        <div key={tab} aria-live="polite">
-          {web && !full && tab === "Findings" && <h3>{p.title}</h3>}
-          <p>
-            {tab === "Findings"
-              ? "A simple lookup matched the learned router on accuracy and modeled cost. Each missed 14 tasks. Seven failures came from invisible characters and seven from phrases like “no longer current”."
-              : tab === "Product"
-                ? p.product
-                : p.tech}
-          </p>
+        <div aria-live="polite">
+          {tabs.map((tab, i) => (
+            <div key={tab} data-panel={tab} hidden={i !== 0}>
+              {web && !full && tab === "Findings" && <h3>{p.title}</h3>}
+              <p>
+                {tab === "Findings"
+                  ? "A simple lookup matched the learned router on accuracy and modeled cost. Each missed 14 tasks. Seven failures came from invisible characters and seven from phrases like “no longer current”."
+                  : tab === "Product"
+                    ? p.product
+                    : p.tech}
+              </p>
+            </div>
+          ))}
         </div>
         <div className="links">
           {!full && (
@@ -131,21 +99,23 @@ function View({ p, full = false }: { p: Project; full?: boolean }) {
           {p.source && <a href={p.source}>GitHub ↗</a>}
         </div>
       </div>
-      <div className="visual" key={tab}>
-        {tab === "Findings" ? (
-          <Findings />
-        ) : tab === "Engineering" || !p.alt ? (
-          <Flow p={p} />
-        ) : (
-          <a href={"/" + p.slug + ".webp"}>
-            <img
-              loading={web || full ? "eager" : "lazy"}
-              src={"/" + p.slug + ".webp"}
-              alt={p.alt}
-            />
-          </a>
-        )}
-      </div>
+      {tabs.map((tab, i) => (
+        <div className="visual" key={tab} data-panel={tab} hidden={i !== 0}>
+          {tab === "Findings" ? (
+            <Findings />
+          ) : tab === "Engineering" || !p.alt ? (
+            <Flow p={p} />
+          ) : (
+            <a href={"/" + p.slug + ".webp"}>
+              <img
+                loading={full && !web ? "eager" : "lazy"}
+                src={"/" + p.slug + ".webp"}
+                alt={p.alt}
+              />
+            </a>
+          )}
+        </div>
+      ))}
     </section>
   );
 }
@@ -350,7 +320,7 @@ function Resume() {
     <article>
       <h1>Anuraag Sharma</h1>
       <p>AI evaluation and backend engineering · Ahmedabad, India</p>
-      <button onClick={() => print()}>Print or save PDF</button>
+      <button data-print="">Print or save PDF</button>
       <h2>Experience</h2>
       <p>
         Freelance development · 2025
@@ -383,7 +353,9 @@ function Resume() {
     </article>
   );
 }
-export default function App() {
+export default function App({ path }: { path: string }) {
+  const selected = projects.find((p) => link(p) === path + "/");
+  const resume = path === "/resume";
   return (
     <>
       <header>
