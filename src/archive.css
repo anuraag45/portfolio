@@ -639,6 +639,50 @@ td:first-child {
     transition: none !important;
   }
 }
+/* Dark by default on every screen. Preserve the light print palette. */
+@media screen {
+  :root {
+    color-scheme: dark;
+    --ink: #edf0ef;
+    --paper: #101214;
+    --muted: #abb4ba;
+    --rule: #394147;
+    --accent: #f5a47e;
+    --hot: #f5a47e;
+    --surface: #191e22;
+  }
+  .feature {
+    background: #1c2226;
+    color: var(--ink);
+  }
+  .plot,
+  .signal,
+  .gate,
+  article .gallery a,
+  .screen,
+  .item .flow {
+    background: var(--surface);
+  }
+  .cost {
+    background: #402b24;
+    color: #ffbc98;
+  }
+  .plot path[fill="#333d3b"],
+  .signal path[fill="#333d3b"] {
+    fill: #b5c5ce;
+  }
+  .plot path[stroke="#b23914"],
+  .signal path[stroke="#b23914"] {
+    stroke: var(--accent);
+  }
+  :focus-visible {
+    outline-color: var(--accent);
+  }
+  ::selection {
+    background: #f5a47e;
+    color: #101214;
+  }
+}
 @media print {
   header,
   button {
