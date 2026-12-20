@@ -13,9 +13,25 @@ const policies = [
   ["First listed", 159],
 ] as const;
 
+// Draw all outcomes with two compound paths instead of 480 SVG elements.
+function outcomePaths(total: number) {
+  let solved = "";
+  let missed = "";
+  for (let i = 0; i < 240; i++) {
+    const x = (i % 30) * 16;
+    const y = Math.floor(i / 30) * 20;
+    if (i < total) {
+      solved += `M${x + 2} ${y + 2}h9q1 0 1 1v13q0 1-1 1h-9q-1 0-1-1v-13q0-1 1-1z`;
+    } else {
+      missed += `M${x + 2} ${y + 4}l9 11m0-11l-9 11`;
+    }
+  }
+  return { solved, missed };
+}
 function Findings() {
   const [index, set] = useState(0);
   const [label, total] = policies[index];
+  const { solved, missed } = outcomePaths(total);
   return (
     <div className="plot">
       <div className="row">
@@ -32,20 +48,8 @@ function Findings() {
           " of 240 synthetic tasks. Marks grouped by outcome."
         }
       >
-        {Array.from({ length: 240 }, (_, i) => (
-          <g
-            key={i}
-            transform={
-              "translate(" + (i % 30) * 16 + " " + Math.floor(i / 30) * 20 + ")"
-            }
-          >
-            {i < total ? (
-              <rect x="1" y="2" width="11" height="15" rx="1" fill="#b5d1e4" />
-            ) : (
-              <path d="M2 4L11 15M11 4L2 15" stroke="#f2aa80" strokeWidth="2" />
-            )}
-          </g>
-        ))}
+        <path fill="#b5d1e4" d={solved} />
+        <path fill="none" stroke="#f2aa80" strokeWidth="2" d={missed} />
       </svg>
       <div aria-live="polite" className="row">
         <b>{total} solved</b>
@@ -153,8 +157,8 @@ function Research() {
         For each layout I chose the tool with the best calibration record,
         breaking ties on cost. The policy used Basic 90 times, Markup 50 times
         and Verify 100 times. The learned decision trees made the same number of
-        selections for each tool. Both routes used 840 modeled units and matched
-        the more expensive Verify path on every held-out outcome.
+        selections for each tool. Both routes matched the more expensive Verify
+        path on every held-out outcome.
       </p>
       <p>
         At assumed prices of 1, 3 and 6 units, that adds up to 840 units against
@@ -189,6 +193,98 @@ function Research() {
     </>
   );
 }
+function RoutingStudy() {
+  return (
+    <>
+      <h3>Can a rule catch a model’s mistake?</h3>
+      <table className="evidence-results">
+        <caption>Correct routes and arguments with Qwen2.5 1.5B</caption>
+        <thead>
+          <tr>
+            <th scope="col">Questions</th>
+            <th scope="col">Model</th>
+            <th scope="col">With rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Development</th>
+            <td>67/100</td>
+            <td>82/100</td>
+          </tr>
+          <tr>
+            <th scope="row">Holdout</th>
+            <td>68/100</td>
+            <td>80/100</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        I sent one question at a time and scored each plan twice. The second
+        pass checked warehouse terminology and product codes. Both scores
+        require an explicit abstention when the request is unsafe or incomplete.
+        My earlier benchmark accepted some rejected plans, which makes its score
+        less directly comparable.
+      </p>
+      <p>
+        The hybrid router recognized 13/17 low-stock requests on the holdout. In
+        a separate run, batching ten questions per prompt changed its overall
+        holdout score to 81/100. I use the single-question result to describe
+        the app.
+      </p>
+      <h3>Who gets to approve?</h3>
+      <p>
+        I revoked a manager’s role after the model drafted a purchase. The
+        server blocked confirmation. Restoring access allowed one order, and
+        replaying the confirmation returned that order.
+      </p>
+    </>
+  );
+}
+function ExtractionStudy() {
+  return (
+    <>
+      <h3>Does the improvement travel?</h3>
+      <table className="evidence-results">
+        <caption>Field F1 on synthetic freight documents</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Initial</th>
+            <th scope="col">Revised</th>
+            <th scope="col">Unseen</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Rules", "77.9%", "99.7%", "69.0%"],
+            ["Model", "26.9%", "89.4%", "62.2%"],
+            ["Combined", "81.0%", "100%", "76.8%"],
+          ].map(([name, ...values]) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              {values.map((v, i) => (
+                <td key={i}>{v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Initial and revised runs share 470 labeled values across 120 documents.
+        The unseen set has 57 values across 16 documents. The perfect result on
+        familiar layouts didn’t carry over to new terminology and scans.
+      </p>
+      <h3>Checking the cited page</h3>
+      <p>
+        On two familiar pages, the assistant went from 21 to 24 correct answers
+        out of 24. On 16 questions across new documents it answered 13
+        correctly. It cited the expected evidence on 8 of 10 answerable
+        questions and declined 5 of 6 with missing information.
+      </p>
+    </>
+  );
+}
 function Case({ p }: { p: Project }) {
   return (
     <>
@@ -202,6 +298,8 @@ function Case({ p }: { p: Project }) {
         <h3>{p.alt ? "Checking the result" : "Delivery handling"}</h3>
         <p>{p.test}</p>
         {p === projects[0] && <Research />}
+        {p.slug === "aegiserp" && <RoutingStudy />}
+        {p.slug === "docflow" && <ExtractionStudy />}
         <h3>Limits</h3>
         <p>{p.limit}</p>
         <a href={link(projects[(projects.indexOf(p) + 1) % 5])}>

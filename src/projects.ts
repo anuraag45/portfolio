@@ -43,9 +43,9 @@ export const projects = [
       "Revalidation",
       "PostgreSQL commit",
     ],
-    test: "Local Qwen2.5 1.5B passed 65 of 100 synthetic routing cases, including safe rejections. It got 16 of 17 stock movement questions right but only 1 of 17 low-stock questions. When I revoked a manager’s role after a real model draft, confirmation failed. Restoring access allowed one purchase, and retrying returned the same order.",
+    test: "In my first 100 synthetic questions, the assistant chose the right route 65 times. It recognized just one of 17 low-stock questions. I separated current shortages from past movements and required a single product code for reorder drafts. On the original questions, the revised hybrid router recognized 12/17 shortages.",
     limit:
-      "I ran 36 checks covering PostgreSQL transactions and application controls. Two competing sales left stock nonnegative, and a forced write failure rolled back the transaction. Serializing order writes protects the audit chain but limits throughput.",
+      "I ran 41 checks covering PostgreSQL transactions and application controls. Two competing sales left stock nonnegative, and a forced write failure rolled back the transaction. Serializing order writes protects the audit chain but limits throughput.",
     alt: "Local AegisERP operations screen filtering synthetic low-stock products",
   },
   {
@@ -66,9 +66,9 @@ export const projects = [
       "Authorized review",
       "Decision history",
     ],
-    test: "Across 120 synthetic documents, I scored 470 labeled values. Rules scored 77.9% F1, local Qwen2.5 1.5B row classification scored 26.9% and the combined pipeline scored 81.0%. Both model paths shared predictions. On 56 documents the model step failed, leaving the hybrid path with rules alone. The set included 20 raster documents.",
+    test: "The first model step failed on 56 of 120 synthetic documents. I narrowed its job to labeling fields and let the server copy the corresponding values. Reusing decisions for repeated labels reduced 500 rows to 22 local Qwen2.5 1.5B calls. No model steps failed on the rerun.",
     limit:
-      "A real quote can answer the wrong question. On 12 new questions about the same two synthetic pages, the local model selected the expected evidence or abstained correctly 10 times. It once returned the total when asked for tax. That’s why I keep the original page beside the editable fields.",
+      "The same 120 documents contain only a few layouts. On 16 independent documents, the combined pipeline scored 76.8% F1. One scan turned a weight of 15 t into 151. A reviewer needs to see the page, even when a value matches the OCR text.",
     alt: "Synthetic freight invoice alongside source evidence and editable fields",
   },
   {
