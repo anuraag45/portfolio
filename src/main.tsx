@@ -1,4 +1,5 @@
-import "@fontsource-variable/manrope/index.css";
+import "@fontsource-variable/ibm-plex-sans/index.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./archive.css";
 import { policies, notes, outcomePaths } from "./chart";
 
@@ -35,6 +36,16 @@ root.addEventListener("click", (event) => {
     .closest(".switch")
     ?.querySelectorAll("button")
     .forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
+  if (button.dataset.show) {
+    const gallery = button.closest(".gallery")!;
+    gallery
+      .querySelectorAll<HTMLButtonElement>("button")
+      .forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
+    gallery
+      .querySelectorAll<HTMLElement>("[data-shot]")
+      .forEach((el) => (el.hidden = el.dataset.shot !== button.dataset.show));
+    return;
+  }
   if (button.dataset.policy !== undefined) {
     const i = Number(button.dataset.policy);
     const [label, total] = policies[i];

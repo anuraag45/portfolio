@@ -2,9 +2,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { projects } from "./src/projects.ts";
+import { projects } from "./src/collection.ts";
 const base = readFileSync("dist/index.html", "utf8");
-const origin = process.env.SITE_URL?.replace(/\/$/, "") || "";
+const origin =
+  process.env.SITE_URL?.replace(/\/$/, "") || "https://anuraaag.vercel.app";
 const paths = ["/"];
 const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
@@ -18,7 +19,7 @@ for (const [route, title, description, slug] of [
   [
     "",
     "Anuraag Sharma | AI evaluation and backend engineering",
-    "I build web apps, backend systems, and tools that put AI to the test.",
+    "Projects by Anuraag Sharma in AI evaluation, applied research and reliable backend infrastructure.",
   ],
   ["resume", "Résumé", "Education, experience and selected engineering work."],
   ["404", "Page not found", "Return to the engineering portfolio."],
@@ -26,7 +27,7 @@ for (const [route, title, description, slug] of [
     "work/" + p.slug,
     p.name,
     p.summary,
-    p.alt ? p.slug : null,
+    p.image || null,
   ]),
 ]) {
   const path = route ? "/" + route : "";
@@ -41,10 +42,18 @@ for (const [route, title, description, slug] of [
       route ? title + " | Anuraag Sharma" : title,
     )
     .replace(/Explore Anuraag[^"]+/, description)
-    .replace("/webbench.webp", origin + "/" + (slug || "webbench") + ".webp")
+    .replace("/webbench.webp", origin + "/" + (slug || "overview.png"))
     .replace(
       "</head>",
-      '<meta property="og:description" content="' + description + '"></head>',
+      '<meta property="og:description" content="' +
+        description +
+        '"><link rel="canonical" href="' +
+        origin +
+        path +
+        '/"><meta property="og:url" content="' +
+        origin +
+        path +
+        '/"></head>',
     );
   if (route && route !== "404") {
     mkdirSync("dist/" + route, { recursive: true });
