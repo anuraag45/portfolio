@@ -181,25 +181,38 @@ export function ExtractionStudy() {
     </>
   );
 }
+const jobs = [
+  ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I build LLM workflows that automate business tasks and coordinate the steps agents take."],
+  ["Feb 2025 – Jul 2026", "Freelance", "Software development", "I worked directly with businesses to turn loosely defined problems into working software."],
+  ["Jun 2025", "Alphatech Automation", "Artificial Intelligence Intern", "I connected sensors and actuators to software through IoT data pipelines and automated workflows."],
+  ["Jan – Feb 2024", "Abhay InfoTech", "Web applications intern", ""],
+];
+
+export function Experience() {
+  return (
+    <section id="experience">
+      <h2>Experience</h2>
+      {jobs.map(([dates, company, role, detail]) => (
+        <div className="job" key={company}>
+          <small>{dates}</small>
+          <div><h3>{company}</h3><span>{role}</span></div>
+          {detail && <p>{detail}</p>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function Resume() {
   return (
     <article>
       <h1>Anuraag Sharma</h1>
       <p>AI evaluation and backend engineering · Ahmedabad, India</p>
       <button data-print="">Print or save PDF</button>
-      <h2>Experience</h2>
-      <p>
-        Alphatech Automation · June – July 2025
-        <br />
-        Industrial automation intern
-      </p>
-      <p>
-        Abhay InfoTech · January – February 2024
-        <br />
-        Web applications intern
-      </p>
+      <p>Python · TypeScript · SQL · FastAPI · React · PostgreSQL · Redis · LLM evaluation · Integration testing</p>
+      <Experience />
       <h2>Selected projects</h2>
-      {projects.slice(0, 5).map((p) => (
+      {projects.slice(0, 6).map((p) => (
         <p key={p.slug}>
           <a href={link(p)}>{p.name}</a> — {p.summary}
         </p>
@@ -208,7 +221,7 @@ export function Resume() {
       <p>
         B.Tech in Computer Engineering, Indus University · Expected 2027
         <br />
-        Diploma in Computer Engineering, Gujarat Technological University · 2024
+        Diploma in Computer Engineering, Gujarat Technological University · 2024 · 8.35 CGPA
       </p>
     </article>
   );

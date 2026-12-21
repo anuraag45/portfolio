@@ -31,7 +31,7 @@ export const projects = [
       "An inventory assistant can flag a shortage and draft a purchase. A person with the right permissions decides whether to place it.",
     product:
       "Find low stock, inspect a reorder quantity and confirm the purchase. Receiving the order is a separate decision. Only then does the stock count increase.",
-    tech: "PowerShell validates the model’s tool choice. A draft expires after three minutes. Confirmation checks current access and compares records with the draft snapshot. Each write and its audit record commit together in PostgreSQL. Confirming a purchase leaves stock unchanged until receipt.",
+    tech: "PowerShell validates the model’s tool choice. A draft expires after three minutes. Confirmation checks current access and compares records with the draft snapshot. Each write and its audit record commit together in PostgreSQL. A write failure rolls back both. Confirming a purchase leaves stock unchanged until receipt.",
     flow: [
       "Question",
       "Tool selection",
@@ -51,7 +51,7 @@ export const projects = [
     name: "DocFlow Logistics",
     title: "Can a reviewer trace a number back to the page?",
     summary:
-      "I reconstructed a freight document review queue. Combined field F1 fell from 100% on familiar layouts to 76.8% on 16 new documents.",
+      "My reconstructed freight review system reached 76.8% field F1 on 16 unseen synthetic documents.",
     product:
       "Upload a PDF or scan. Compare the original with extracted freight, tax and totals. Correct a value or reject the document. The original extraction stays available after review.",
     tech: "PostgreSQL stores the file and processing state. Redis delivers job IDs. A worker tries native text first and runs English OCR on pages without text. Rules and optional model output share the same checks for source lines, numbers and ambiguous values. Corrections are stored separately.",
@@ -65,7 +65,7 @@ export const projects = [
     ],
     test: "The first model step failed on 56 of 120 synthetic documents. I narrowed its job to labeling fields and let the server copy the corresponding values. Reusing decisions for repeated labels reduced 500 rows to 22 local Qwen2.5 1.5B calls. No model steps failed on the rerun.",
     limit:
-      "The same 120 documents contain only a few layouts. On 16 independent documents, the combined pipeline scored 76.8% F1. One scan turned a weight of 15 t into 151. A reviewer needs to see the page, even when a value matches the OCR text.",
+      "The 100% familiar-layout field F1 result used 120 synthetic documents with repeated layouts. On 16 independent documents, the combined pipeline scored 76.8% F1. One scan turned a weight of 15 t into 151. A reviewer needs to see the page, even when a value matches the OCR text.",
     alt: "Synthetic freight invoice alongside source evidence and editable fields",
   },
 

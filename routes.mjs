@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { projects } from "./src/collection.ts";
 const base = readFileSync("dist/index.html", "utf8");
 const origin =
-  process.env.SITE_URL?.replace(/\/$/, "") || "https://anuraaag.vercel.app";
+  process.env.SITE_URL?.replace(/\/$/, "") || "https://anuraaag.xyz";
 const paths = ["/"];
 const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
@@ -19,9 +19,9 @@ for (const [route, title, description, slug] of [
   [
     "",
     "Anuraag Sharma | AI evaluation and backend engineering",
-    "Projects by Anuraag Sharma in AI evaluation, applied research and reliable backend infrastructure.",
+    "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore retrieval benchmarks and incident research.",
   ],
-  ["resume", "Résumé", "Education, experience and selected engineering work."],
+  ["resume", "Résumé", "Engineering experience, demonstrated technical skills and selected projects by Anuraag Sharma."],
   ["404", "Page not found", "Return to the engineering portfolio."],
   ...projects.map((p) => [
     "work/" + p.slug,

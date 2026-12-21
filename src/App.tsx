@@ -1,3 +1,4 @@
+import { Github, Linkedin } from "lucide-react";
 import { projects, type Project } from "./collection";
 import {
   Gallery,
@@ -14,6 +15,7 @@ import {
   ExtractionStudy,
   Findings,
   Resume,
+  Experience,
 } from "./Studies";
 const link = (p: Project) => "/work/" + p.slug + "/";
 const [evalforge, web, trace] = projects;
@@ -28,20 +30,49 @@ function Read({ p }: { p: Project }) {
     </a>
   );
 }
+function GatePreview() {
+  return (
+    <aside className="gallery example" aria-label="EvalForge example">
+      <div className="row"><small>EvalForge / exact match</small><small>3 fixtures</small></div>
+      <div className="choices" role="group" aria-label="Compare fixture runs">
+        {["Baseline", "Candidate"].map((run) =>
+          <button key={run} data-show={run} aria-pressed={run === "Candidate"}>{run}</button>
+        )}
+      </div>
+      <div aria-live="polite">
+        {["Baseline", "Candidate"].map((run) => {
+          const changed = run === "Candidate";
+          return (
+            <div key={run} hidden={!changed} data-shot={run}>
+              {["Paris", "Lima", "Tokyo"].map((city, i) => {
+                const miss = changed && i === 1;
+                return (
+                  <div className={miss ? "comparison mismatch" : "comparison"} key={city}>
+                    <span>{city}</span><i aria-hidden="true" />
+                    <span>{miss ? "Rome" : city}</span><b>{miss ? "Miss" : "Match"}</b>
+                  </div>
+                );
+              })}
+              <div className="row decision"><strong>{changed ? "2/3 · Block release" : "3/3 · Pass"}</strong><small>5 pt limit</small></div>
+            </div>
+          );
+        })}
+      </div>
+    </aside>
+  );
+}
+
 function Home() {
   return (
     <>
       <section className="intro">
         <div>
-          <small>Software engineer · Ahmedabad, India</small>
-          <h1>
-            Anuraag Sharma<span>.</span>
-          </h1>
+          <small>Lead of Artificial Intelligence at Smeron</small>
+          <h1>Anuraag Sharma<span>.</span></h1>
+          <p>I build AI products and the backend systems behind them. My research asks when to trust a model’s answer and how to catch a failure before release.</p>
+          <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#experience">Experience</a><a href="/resume/">Résumé ↗</a></div>
         </div>
-        <p>
-          I build AI evaluation tools and backend systems. My research looks at
-          how agents choose tools and where their decisions fail.
-        </p>
+        <GatePreview />
       </section>
       <div id="work" className="feature">
         <div className="pitch">
@@ -49,6 +80,7 @@ function Home() {
           <h2>EvalForge</h2>
           <p>{evalforge.summary}</p>
           <Read p={evalforge} />
+          <a className="demo" href="https://github.com/anuraag45/evalforge#readme">Run the offline example ↗</a>
           <div className="measurement">
             <strong>
               1,000 fixtures <i>/</i> 11 s
@@ -66,6 +98,10 @@ function Home() {
             <h3>WebBench</h3>
             <p>{web.summary}</p>
             <Read p={web} />
+            <div className="quick links">
+              <a href={web.live}>Live preview ↗</a>
+              <a href="https://github.com/anuraag45/scraper/blob/webbench/docs/research/results.md">Recorded results ↗</a>
+            </div>
           </div>
           <Findings />
         </div>
@@ -75,13 +111,14 @@ function Home() {
             <h3>TracePilot</h3>
             <p>{trace.summary}</p>
             <Read p={trace} />
+            <a className="demo" href={trace.live}>Replay an incident ↗</a>
           </div>
           <Timeline />
         </div>
       </section>
       <section className="selected">
         <h2>Selected engineering work</h2>
-        {projects.slice(3, 7).map((p) => (
+        {projects.slice(3, 8).map((p) => (
           <div className="item" key={p.slug}>
             <div>
               <small>{p.field}</small>
@@ -89,7 +126,13 @@ function Home() {
                 <a href={link(p)}>{p.name} ↗</a>
               </h3>
             </div>
-            <p>{p.summary}</p>
+            <div><p>{p.summary}</p>
+              <div className="quick links">
+                <a href={link(p)}>Case study ↗</a>
+                {p.live && <a href={p.live}>{p.slug === "meridian" ? "Sample reviews" : "Label scanner"} ↗</a>}
+                {p.source && <a href={p.source}>Source ↗</a>}
+              </div>
+            </div>
             {p.image ? (
               <a href={link(p)}>
                 <img loading="lazy" src={"/" + p.image} alt={p.alt} />
@@ -100,9 +143,10 @@ function Home() {
           </div>
         ))}
       </section>
+      <Experience />
       <section className="archive">
         <h2>Project archive</h2>
-        {projects.slice(7).map((p) => (
+        {projects.slice(8).map((p) => (
           <a className="entry" href={link(p)} key={p.slug}>
             <strong>{p.name}</strong>
             <small>{p.field}</small>
@@ -117,17 +161,19 @@ function Case({ p }: { p: Project }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="case">
+      <a className="back" href="/#work">← All work</a>
       <small>{p.field}</small>
       <h1>{p.name}</h1>
       <p className="lead">{p.product}</p>
       <div className="links">
         {p.live && (
           <a href={p.live}>
-            {p === trace ? "Interactive incident replay" : p === web ? "Public preview · may need time to start" : p.slug === "bitelens" ? "Open label scanner" : "Open sign-in page"} ↗
+            {p === trace ? "Interactive incident replay" : p === web ? "Public preview · may need time to start" : p.slug === "meridian" ? "Explore sanitized reviews" : p.slug === "bitelens" ? "Open label scanner" : "Open sign-in page"} ↗
           </a>
         )}
         {!p.source && !p.live && <small>Private implementation · local demonstration</small>}
         {p.source && <a href={p.source}>GitHub repository ↗</a>}
+        {p === web && <a href="https://github.com/anuraag45/scraper/blob/webbench/docs/public-results.png">Recorded preview ↗</a>}
       </div>
       {p === evalforge ? (
         <Gallery images={forge} label="Evaluation workspace" />
@@ -158,7 +204,7 @@ function Case({ p }: { p: Project }) {
             <Findings />
             <table>
               <caption>
-                Holdout · synthetic tasks and modelled resource units
+                Holdout · synthetic tasks and modeled resource units
               </caption>
               <thead>
                 <tr>
@@ -239,8 +285,8 @@ export default function App({ path }: { path: string }) {
       <footer id="contact">
         <a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a>
         <div className="links">
-          <a href="https://www.linkedin.com/in/anuraag-sharma/">LinkedIn ↗</a>
-          <a href="https://github.com/anuraag45">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/anuraag-sharma/"><Linkedin size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> LinkedIn ↗</a>
+          <a href="https://github.com/anuraag45"><Github size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> GitHub ↗</a>
         </div>
       </footer>
     </>

@@ -154,6 +154,7 @@ export function ForgeStudy() {
         judge matched all six synthetic labels. That small check tells me the
         integration worked. It leaves judge reliability on real tasks open.
       </p>
+      <a href="https://github.com/anuraag45/evalforge#readme">Run the credential-free regression demo ↗</a>{" · "}
       <a href="https://github.com/anuraag45/evalforge/blob/main/docs/TESTING.md">
         Verification notes ↗
       </a>
@@ -224,7 +225,7 @@ export function TraceStudy() {
       </p>
       <h3>Gemini development checkpoint</h3>
       <p>
-        The published checkpoint contains 401 of 1,155 planned development
+        The December 20, 2026 checkpoint contains 401 of 1,155 planned development
         responses. The ledger also records 48 transient HTTP 503 failures and one smoke test. Development paused at the daily limit. No held-out run had started at this checkpoint.
       </p>
       <div className="links">
