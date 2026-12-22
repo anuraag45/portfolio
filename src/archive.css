@@ -826,3 +826,13 @@ td:first-child {
   .greeting { margin: 30px auto 0; max-width: 680px; }
 }
 @media print { .greeting { display: none; } }
+
+footer .signoff {
+  width: 100%;
+  font-size: clamp(21px, 2.2vw, 34px);
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+}
+@media print { .signoff { display: none; } }

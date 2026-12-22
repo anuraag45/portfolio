@@ -300,6 +300,7 @@ export default function App({ path }: { path: string }) {
         )}
       </main>
       <footer id="contact">
+        {!path && <p className="signoff">“What you sow, that you reap.”</p>}
         <a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a>
         <div className="links">
           <a href="https://www.linkedin.com/in/anuraag-sharma/"><Linkedin size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> LinkedIn ↗</a>
