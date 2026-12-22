@@ -62,6 +62,23 @@ function GatePreview() {
   );
 }
 
+function GreetingLoop() {
+  return (
+    <nav className="greeting" aria-label="Connect and explore">
+      <video
+        autoPlay muted loop playsInline disablePictureInPicture
+        poster="/anuraag.webp" width="1152" height="648" aria-hidden="true"
+      >
+        <source src="/anuraag.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+      </video>
+      <a aria-label="LinkedIn" href="https://www.linkedin.com/in/anuraag-sharma/" />
+      <a aria-label="GitHub" href="https://github.com/anuraag45" />
+      <a aria-label="Gmail" href="mailto:anuraagsharma08@gmail.com" />
+      <a aria-label="Projects" href="#work" />
+    </nav>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -72,7 +89,7 @@ function Home() {
           <p>I build AI products and the backend systems behind them. My research asks when to trust a model’s answer and how to catch a failure before release.</p>
           <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#experience">Experience</a><a href="/resume/">Résumé ↗</a></div>
         </div>
-        <GatePreview />
+        <GreetingLoop />
       </section>
       <div id="work" className="feature">
         <div className="pitch">
@@ -192,7 +209,7 @@ function Case({ p }: { p: Project }) {
           <Gate erp={p.slug === "aegiserp"} />
         )}
         <p>{p.test}</p>
-        {p === evalforge && <ForgeStudy />}
+        {p === evalforge && <><GatePreview /><ForgeStudy /></>}
         {p === trace && <TraceStudy />}
         {p === web && (
           <>
