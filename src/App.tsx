@@ -1,4 +1,3 @@
-import { Github, Linkedin } from "lucide-react";
 import { projects, type Project } from "./collection";
 import {
   Gallery,
@@ -280,7 +279,6 @@ export default function App({ path }: { path: string }) {
         <nav>
           <a href="/#work">Work</a>
           <a href="/#research">Research</a>
-          <a href="#contact">Contact ↘</a>
         </nav>
       </header>
       <main>
@@ -295,14 +293,11 @@ export default function App({ path }: { path: string }) {
           </article>
         )}
       </main>
-      <footer id="contact">
-        {!path && <p className="signoff">“What you sow, that you reap.”</p>}
-        <a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a>
-        <div className="links">
-          <a href="https://www.linkedin.com/in/anuraag-sharma/"><Linkedin size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> LinkedIn ↗</a>
-          <a href="https://github.com/anuraag45"><Github size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> GitHub ↗</a>
-        </div>
-      </footer>
+      {!path && (
+        <footer>
+          <p className="signoff">“What you sow, that you reap.”</p>
+        </footer>
+      )}
     </>
   );
 }
