@@ -14,7 +14,6 @@ import {
   RoutingStudy,
   ExtractionStudy,
   Findings,
-  Resume,
   Experience,
 } from "./Studies";
 const link = (p: Project) => "/work/" + p.slug + "/";
@@ -87,7 +86,7 @@ function Home() {
           <small>Lead of Artificial Intelligence at Smeron</small>
           <h1>Anuraag Sharma<span>.</span></h1>
           <p>I build AI products and the backend systems behind them. My research asks when to trust a model’s answer and how to catch a failure before release.</p>
-          <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#experience">Experience</a><a href="/resume/">Résumé ↗</a></div>
+          <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#experience">Experience</a></div>
         </div>
         <GreetingLoop />
       </section>
@@ -281,7 +280,6 @@ export default function App({ path }: { path: string }) {
         <nav>
           <a href="/#work">Work</a>
           <a href="/#research">Research</a>
-          <a href="/resume/">Résumé</a>
           <a href="#contact">Contact ↘</a>
         </nav>
       </header>
@@ -290,8 +288,6 @@ export default function App({ path }: { path: string }) {
           <Home />
         ) : p ? (
           <Case p={p} />
-        ) : path === "/resume" ? (
-          <Resume />
         ) : (
           <article>
             <h1>Page not found</h1>

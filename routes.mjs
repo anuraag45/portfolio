@@ -21,7 +21,6 @@ for (const [route, title, description, slug] of [
     "Anuraag Sharma | AI evaluation and backend engineering",
     "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore retrieval benchmarks and incident research.",
   ],
-  ["resume", "Résumé", "Engineering experience, demonstrated technical skills and selected projects by Anuraag Sharma."],
   ["404", "Page not found", "Return to the engineering portfolio."],
   ...projects.map((p) => [
     "work/" + p.slug,

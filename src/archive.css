@@ -344,8 +344,8 @@ footer {
   flex-wrap: wrap;
 }
 footer > a {
-  font-size: clamp(19px, 2.6vw, 44px);
-  letter-spacing: -0.045em;
+  font-size: clamp(16px, 1.25vw, 20px);
+  letter-spacing: -0.015em;
 }
 .links {
   gap: 18px;
