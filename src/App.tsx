@@ -1,3 +1,4 @@
+import { startGreeting } from "./greeting";
 import { projects, type Project } from "./collection";
 import {
   Gallery,
@@ -64,7 +65,8 @@ function GreetingLoop() {
   return (
     <nav className="greeting" aria-label="Connect and explore">
       <video
-        autoPlay muted loop playsInline disablePictureInPicture
+        ref={import.meta.env.DEV ? startGreeting : undefined}
+        preload="metadata" muted playsInline disablePictureInPicture
         poster="/anuraag.webp" width="1152" height="648" aria-hidden="true"
       >
         <source src="/anuraag.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
