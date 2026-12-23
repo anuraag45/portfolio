@@ -1,3 +1,5 @@
+import { ResearchIndex, StudyPage } from "./Journal";
+import { studies } from "./research";
 import { Github, Linkedin } from "lucide-react";
 import { projects, type Project } from "./collection";
 import {
@@ -90,8 +92,9 @@ function Home() {
         </div>
         <Gallery images={forge.slice(0, 4)} label="Explore EvalForge" />
       </div>
-      <section id="research">
-        <h2>Research</h2>
+      <ResearchIndex />
+      <section id="engineering-research">
+        <h2>Engineering experiments</h2>
         <div className="paper">
           <div>
             <small>Web retrieval</small>
@@ -246,6 +249,7 @@ function Case({ p }: { p: Project }) {
 }
 import { trace as traceImages } from "./Evidence";
 export default function App({ path }: { path: string }) {
+  const study = studies.find((item) => path === "/research/" + item.slug);
   const p = projects.find((p) => link(p) === path + "/");
   return (
     <>
@@ -271,6 +275,8 @@ export default function App({ path }: { path: string }) {
       <main>
         {!path ? (
           <Home />
+        ) : study ? (
+          <StudyPage study={study} />
         ) : p ? (
           <Case p={p} />
         ) : path === "/resume" ? (

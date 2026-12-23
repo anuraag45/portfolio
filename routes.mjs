@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { studies } from "./src/research.ts";
 import { projects } from "./src/collection.ts";
 const base = readFileSync("dist/index.html", "utf8");
 const origin =
@@ -19,10 +20,11 @@ for (const [route, title, description, slug] of [
   [
     "",
     "Anuraag Sharma | AI evaluation and backend engineering",
-    "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore retrieval benchmarks and incident research.",
+    "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore independent research on AI reliability and business decisions.",
   ],
   ["resume", "Résumé", "Engineering experience, demonstrated technical skills and selected projects by Anuraag Sharma."],
   ["404", "Page not found", "Return to the engineering portfolio."],
+  ...studies.map((study) => ["research/" + study.slug, study.title, study.abstract]),
   ...projects.map((p) => [
     "work/" + p.slug,
     p.name,

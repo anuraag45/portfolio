@@ -801,3 +801,68 @@ td:first-child {
   article p { margin: 5px 0; font-size: 10pt; }
   article h2 { margin: 10px 0; font-size: 15pt; }
 }
+
+.journal > p {
+  max-width: 62ch;
+  font-size: clamp(18px, 1.55vw, 23px);
+  margin-bottom: 42px;
+}
+.studyRow {
+  display: grid;
+  grid-template-columns: 5ch 1.35fr 1fr;
+  gap: 4%;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(26px, 3.2vw, 52px);
+}
+.studyRow > small, .studyRow div:last-child small, .study > small:first-of-type {
+  color: var(--accent);
+}
+.studyRow h3 {
+  margin-top: 12px;
+  font-size: clamp(30px, 3.1vw, 50px);
+  text-wrap: balance;
+}
+.studyRow p { margin: 0 0 15px; max-width: 45ch; }
+.studyRow div:last-child small { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .studyRow div:last-child small { transition: transform .2s ease; }
+  .studyRow:is(:hover, :focus-visible) div:last-child small { transform: translateX(5px); }
+}
+.study h1 { font-size: clamp(38px, 5vw, 72px); text-wrap: balance; }
+.study h2 { font-size: clamp(27px, 2.6vw, 38px); }
+.study blockquote {
+  margin: 36px 0;
+  border-left: 2px solid var(--accent);
+  padding-left: 22px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.4;
+}
+.study .links { gap: 10px 26px; }
+.study table { margin-top: 26px; }
+.study td, .study th { text-align: right; font-variant-numeric: tabular-nums; }
+.study th:first-child { text-align: left; }
+@media screen and (max-width: 800px) {
+  .studyRow { grid-template-columns: 3ch 1fr; gap: 16px 8px; }
+  .studyRow div:last-child { grid-column: 2; }
+  .studyRow small { font-size: 12px; }
+  .studyRow h3 { margin-top: 7px; }
+  .studyRow p { max-width: none; }
+  .study { margin-top: 26px; }
+}
+@media screen and (max-width: 540px) {
+  .study table { font-size: 12px; }
+  .study th, .study td { font-size: 12px; padding: 10px 2px; overflow-wrap: normal; }
+}
+@media print {
+  body:has(.study) footer, .study .back, .study .links { display: none; }
+  .study h1 { font-size: 26pt; margin: 9pt 0; }
+  .study h2 { font-size: 14pt; margin: 11pt 0 4pt; }
+  .study .lead, .study blockquote { font-size: 12pt; margin: 9pt 0; }
+  .study p { font-size: 10.5pt; line-height: 1.38; }
+  .study small, .study caption { font-size: 9pt; }
+  .study table { margin: 8pt 0; font-size: 10pt; }
+  .study th, .study td { padding: 4pt 0; }
+  .study div:has(table) + div { break-before: page; }
+  .study div, .study table, .study p { break-inside: avoid; }
+  .study h2 { break-after: avoid; }
+}
