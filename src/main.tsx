@@ -42,10 +42,14 @@ root.addEventListener("click", (event) => {
     const gallery = button.closest(".gallery")!;
     gallery
       .querySelectorAll<HTMLButtonElement>("button")
-      .forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
+      .forEach((el) => {
+        if (el.closest(".gallery") === gallery) el.setAttribute("aria-pressed", String(el === button));
+      });
     gallery
       .querySelectorAll<HTMLElement>("[data-shot]")
-      .forEach((el) => (el.hidden = el.dataset.shot !== button.dataset.show));
+      .forEach((el) => {
+        if (el.closest(".gallery") === gallery) el.hidden = el.dataset.shot !== button.dataset.show;
+      });
     return;
   }
   if (button.dataset.policy !== undefined) {

@@ -182,10 +182,9 @@ export function ExtractionStudy() {
   );
 }
 const jobs = [
-  ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I build LLM workflows that automate business tasks and coordinate the steps agents take."],
+  ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I lead a two-person AI team building personalized outreach and follow-ups for sales reps. I deployed LLM-based email routing and refined the workflows using staff feedback."],
   ["Feb 2025 – Jul 2026", "Freelance", "Software development", "I worked directly with businesses to turn loosely defined problems into working software."],
   ["Jun 2025", "Alphatech Automation", "Artificial Intelligence Intern", "I connected sensors and actuators to software through IoT data pipelines and automated workflows."],
-  ["Jan – Feb 2024", "Abhay InfoTech", "Web applications intern", ""],
 ];
 
 export function Experience() {
@@ -208,6 +207,7 @@ export function Resume() {
     <article>
       <h1>Anuraag Sharma</h1>
       <p>AI evaluation and backend engineering · Ahmedabad, India</p>
+      <p className="contactLine"><a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a> · <a href="https://github.com/anuraag45">github.com/anuraag45</a></p>
       <button data-print="">Print or save PDF</button>
       <p>Python · TypeScript · SQL · FastAPI · React · PostgreSQL · Redis · LLM evaluation · Integration testing</p>
       <Experience />

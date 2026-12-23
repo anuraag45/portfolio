@@ -17,6 +17,7 @@ import {
   ExtractionStudy,
   Findings,
   Experience,
+  Resume,
 } from "./Studies";
 const link = (p: Project) => "/work/" + p.slug + "/";
 const [evalforge, web, trace] = projects;
@@ -63,6 +64,19 @@ function GatePreview() {
   );
 }
 
+function ProjectSignal({ project }: { project: Project }) {
+  const signals: Record<string, string[]> = {
+    meridian: ["Synthetic challenge", "0 / 49", "false approvals after refinement"],
+    "whatsapp-automation": ["Local contention test", "100 → 1", "competing requests → assigned agent"],
+    bitelens: ["Meal photo · source build", "Review before save", "Validate fields, then edit portions"],
+  };
+  const signal = signals[project.slug];
+  if (!signal) return <Workflow p={project} />;
+  return <a href={link(project)} className="signalLink">
+    <small>{signal[0]}</small><strong>{signal[1]}</strong><small>{signal[2]}</small>
+  </a>;
+}
+
 function GreetingLoop() {
   return (
     <nav className="greeting" aria-label="Connect and explore">
@@ -107,7 +121,7 @@ function Home() {
             <small>Local fixture run</small>
           </div>
         </div>
-        <Gallery images={forge.slice(0, 4)} label="Explore EvalForge" />
+        <Gallery images={[forge[1], forge[2], forge[3], forge[0]]} label="Explore EvalForge" />
       </div>
       <ResearchIndex />
       <section id="engineering-research">
@@ -158,7 +172,7 @@ function Home() {
                 <img loading="lazy" src={"/" + p.image} alt={p.alt} />
               </a>
             ) : (
-              <Workflow p={p} />
+              <ProjectSignal project={p} />
             )}
           </div>
         ))}
@@ -285,11 +299,14 @@ export default function App({ path }: { path: string }) {
         <nav>
           <a href="/#work">Work</a>
           <a href="/#research">Research</a>
+          <a href="/resume/">Résumé</a>
         </nav>
       </header>
       <main>
         {!path ? (
           <Home />
+        ) : path === "/resume" ? (
+          <Resume />
         ) : study ? (
           <StudyPage study={study} />
         ) : p ? (

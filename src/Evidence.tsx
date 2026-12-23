@@ -20,11 +20,19 @@ export function Gallery({
       {images.map(([file, title, alt], i) => (
         <figure key={file} hidden={i !== 0} data-shot={file}>
           <a href={"/" + file + ".png"} aria-label={"Enlarge " + title}>
-            <img
+            {file === "rag-evidence" ? (
+              <div className="ragSummary">
+                <small>Retrieval check · Missing evidence</small>
+                <strong>The wrong policy came back.</strong>
+                <div>Expected <code>policy-00</code></div>
+                <div>Retrieved <code>policy-01</code></div>
+                <span>Inspect original screenshot ↗</span>
+              </div>
+            ) : <img
               src={"/" + file + ".png"}
               alt={alt}
               loading={i ? "lazy" : "eager"}
-            />
+            />}
           </a>
           <figcaption>{alt}</figcaption>
         </figure>
@@ -42,7 +50,7 @@ export const forge = [
   [
     "rag-evidence",
     "RAG evidence",
-    "Review the passages behind a missing answer.",
+    "The retrieved policy ID differs from the expected source.",
   ],
   [
     "agent-trace",
