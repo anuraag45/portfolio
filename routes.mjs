@@ -22,7 +22,7 @@ for (const [route, title, description, slug] of [
     "Anuraag Sharma | AI evaluation and backend engineering",
     "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore independent research on AI reliability and business decisions.",
   ],
-  ["Save 8", "Save8 | AI engineering", "Anuraag Sharma’s experience in AI engineering and independent research on cashback eligibility."],
+  ["save8", "Save8 | AI engineering", "Anuraag Sharma’s experience in AI engineering and independent research on cashback eligibility."],
   ["404", "Page not found", "Return to the engineering portfolio."],
   ...studies.map((study) => ["research/" + study.slug, study.title, study.abstract]),
   ...projects.map((p) => [
@@ -34,7 +34,7 @@ for (const [route, title, description, slug] of [
 ]) {
   const path = route ? "/" + encodeURI(route) : "";
   const markup = renderToStaticMarkup(createElement(App, { path }));
-  const unlisted = route === "Save 8";
+  const unlisted = route === "save8";
   const html = base.replace("</head>", unlisted ? '<meta name="robots" content="noindex, nofollow"></head>' : "</head>")
     .replace(
       '<div id="root"></div>',

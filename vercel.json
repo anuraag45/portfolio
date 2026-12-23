@@ -1,6 +1,7 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/Save%208/", "destination": "/save8/", "permanent": true },
     {
       "source": "/",
       "has": [

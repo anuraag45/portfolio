@@ -304,7 +304,7 @@ export default function App({ path }: { path: string }) {
       <main>
         {!path ? (
           <Home />
-        ) : path === "/Save%208" ? (
+        ) : path === "/save8" ? (
           <Save8 />
         ) : study ? (
           <StudyPage study={study} />
