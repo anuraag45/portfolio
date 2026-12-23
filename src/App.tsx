@@ -17,7 +17,6 @@ import {
   ExtractionStudy,
   Findings,
   Experience,
-  Resume,
 } from "./Studies";
 const link = (p: Project) => "/work/" + p.slug + "/";
 const [evalforge, web, trace] = projects;
@@ -299,14 +298,11 @@ export default function App({ path }: { path: string }) {
         <nav>
           <a href="/#work">Work</a>
           <a href="/#research">Research</a>
-          <a href="/resume/">Résumé</a>
         </nav>
       </header>
       <main>
         {!path ? (
           <Home />
-        ) : path === "/resume" ? (
-          <Resume />
         ) : study ? (
           <StudyPage study={study} />
         ) : p ? (

@@ -4,7 +4,7 @@ React, TypeScript and Vite. Use Node 24. Install with `npm ci`, then run `npm ru
 
 During the production build, routes.mjs renders React to static HTML for each page. The browser script handles the evidence galleries, workflow controls, chart and printing.
 
-Edit src/collection.ts for project order and case studies. It incorporates the three prior projects in src/projects.ts. The research views and résumé live in src/Evidence.tsx and src/Studies.tsx. Screens in public are published product views or synthetic demo sessions.
+Edit src/collection.ts for project order and case studies. It incorporates the three prior projects in src/projects.ts. The research views live in src/Journal.tsx, src/Evidence.tsx and src/Studies.tsx. Screens in public are published product views or synthetic demo sessions.
 
 EvalForge evidence comes from revision f970725 and its docs reports. TracePilot evidence comes from revision f99a872. The timeline in src/incident.json is the Online Boutique metric series from app/demo/replays.json. Refresh the development checkpoint from the published failure analysis when new results are available.
 

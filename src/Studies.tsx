@@ -1,6 +1,4 @@
-import { projects, type Project } from "./collection";
 import { policies, notes, outcomePaths } from "./chart";
-const link = (p: Project) => "/work/" + p.slug + "/";
 export function Findings() {
   const index = 0;
   const [label, total] = policies[index];
@@ -199,30 +197,5 @@ export function Experience() {
         </div>
       ))}
     </section>
-  );
-}
-
-export function Resume() {
-  return (
-    <article>
-      <h1>Anuraag Sharma</h1>
-      <p>AI evaluation and backend engineering · Ahmedabad, India</p>
-      <p className="contactLine"><a href="mailto:anuraagsharma08@gmail.com">anuraagsharma08@gmail.com</a> · <a href="https://github.com/anuraag45">github.com/anuraag45</a></p>
-      <button data-print="">Print or save PDF</button>
-      <p>Python · TypeScript · SQL · FastAPI · React · PostgreSQL · Redis · LLM evaluation · Integration testing</p>
-      <Experience />
-      <h2>Selected projects</h2>
-      {projects.slice(0, 6).map((p) => (
-        <p key={p.slug}>
-          <a href={link(p)}>{p.name}</a> — {p.summary}
-        </p>
-      ))}
-      <h2>Education</h2>
-      <p>
-        B.Tech in Computer Engineering, Indus University · Expected 2027
-        <br />
-        Diploma in Computer Engineering, Gujarat Technological University · 2024 · 8.35 CGPA
-      </p>
-    </article>
   );
 }

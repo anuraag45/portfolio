@@ -30,10 +30,6 @@ if (import.meta.env.DEV) {
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
   if (!button) return;
-  if (button.hasAttribute("data-print")) {
-    window.print();
-    return;
-  }
   button
     .closest(".switch")
     ?.querySelectorAll("button")
