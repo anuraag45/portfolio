@@ -1,3 +1,4 @@
+import { startGreeting } from "./greeting";
 import "@fontsource-variable/ibm-plex-sans/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./archive.css";
@@ -5,6 +6,7 @@ import { policies, notes, outcomePaths } from "./chart";
 
 const root = document.getElementById("root")!;
 const path = location.pathname.replace(/\/+$/, "");
+if (import.meta.env.PROD) startGreeting(root.querySelector<HTMLVideoElement>(".greeting video"));
 if (import.meta.env.DEV) {
   void Promise.all([
     import("react"),

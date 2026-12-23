@@ -1,3 +1,38 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "anuraaag.vercel.app"
+        }
+      ],
+      "destination": "https://anuraaag.xyz/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "anuraaag.vercel.app"
+        }
+      ],
+      "destination": "https://anuraaag.xyz/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "anuraaag.vercel.app"
+        }
+      ],
+      "destination": "https://anuraaag.xyz/:path*",
+      "permanent": true
+    }
+  ]
 }
