@@ -22,6 +22,7 @@ for (const [route, title, description, slug] of [
     "Anuraag Sharma | AI evaluation and backend engineering",
     "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore independent research on AI reliability and business decisions.",
   ],
+  ["Save 8", "Save8 | AI engineering", "Anuraag Sharma’s experience in AI engineering and independent research on cashback eligibility."],
   ["404", "Page not found", "Return to the engineering portfolio."],
   ...studies.map((study) => ["research/" + study.slug, study.title, study.abstract]),
   ...projects.map((p) => [
@@ -31,9 +32,10 @@ for (const [route, title, description, slug] of [
     p.image || null,
   ]),
 ]) {
-  const path = route ? "/" + route : "";
+  const path = route ? "/" + encodeURI(route) : "";
   const markup = renderToStaticMarkup(createElement(App, { path }));
-  const html = base
+  const unlisted = route === "Save 8";
+  const html = base.replace("</head>", unlisted ? '<meta name="robots" content="noindex, nofollow"></head>' : "</head>")
     .replace(
       '<div id="root"></div>',
       () => '<div id="root" data-route="' + path + '">' + markup + "</div>",
@@ -58,7 +60,7 @@ for (const [route, title, description, slug] of [
     );
   if (route && route !== "404") {
     mkdirSync("dist/" + route, { recursive: true });
-    paths.push("/" + route + "/");
+    if (!unlisted) paths.push("/" + route + "/");
   }
   writeFileSync(
     "dist/" +

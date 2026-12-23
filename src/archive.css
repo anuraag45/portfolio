@@ -967,3 +967,27 @@ footer .signoff {
   section h2 { font-size: 34px; }
   .pitch h2 { font-size: 44px; }
 }
+
+.save8 > section { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 26px; }
+.save8 > section h2 { margin-top: 6px; }
+.save8 small, .save8 .links button { color: var(--accent); }
+.save8 .links button { padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+.save8 table { margin: 16px 0; }
+.save8 td { font-family: var(--mono); }
+.save8 tr:last-child td { color: var(--accent); }
+@media screen {
+  .save8 h1 { font-size: clamp(40px, 6vw, 78px); }
+  .save8 h2 { font-size: clamp(29px, 3vw, 42px); }
+  .save8 h3 { font-size: 24px; margin: 24px 0 6px; }
+  .save8 .links { font-size: 15px; gap: 12px 22px; }
+}
+@media print {
+  .save8 h3 { font-size: 11pt; display: inline; margin: 0 10px 0 0; }
+  .save8 small, .save8 .links { font-size: 9pt; }
+  .save8 > section { padding-top: 4pt; margin-top: 5pt; }
+  .save8 > section h2 { margin: 2pt 0 4pt; }
+  .save8 table { font-size: 9pt; margin: 4pt 0; }
+  .save8 td, .save8 th { padding: 2pt 0; }
+  .save8 .lead { font-size: 11pt; }
+  .save8 a[href^="mailto"]::after { content: " · anuraagsharma08@gmail.com"; }
+}

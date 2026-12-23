@@ -1,3 +1,4 @@
+import { Save8 } from "./Save8";
 import { ResearchIndex, StudyPage } from "./Journal";
 import { studies } from "./research";
 import { startGreeting } from "./greeting";
@@ -303,6 +304,8 @@ export default function App({ path }: { path: string }) {
       <main>
         {!path ? (
           <Home />
+        ) : path === "/Save%208" ? (
+          <Save8 />
         ) : study ? (
           <StudyPage study={study} />
         ) : p ? (
