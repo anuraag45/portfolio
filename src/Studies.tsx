@@ -181,7 +181,7 @@ export function ExtractionStudy() {
 }
 const jobs = [
   ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I lead a two-person AI team building personalized outreach and follow-ups for sales reps. I deployed LLM-based email routing and refined the workflows using staff feedback."],
-  ["Feb 2025 – Jul 2026", "Freelance", "Software development", "I worked directly with businesses to turn loosely defined problems into working software."],
+  ["Feb 2025 – Jul 2026", "Freelance", "Software Development", "I worked directly with businesses to turn loosely defined problems into working software."],
   ["Jun 2025", "Alphatech Automation", "Artificial Intelligence Intern", "I connected sensors and actuators to software through IoT data pipelines and automated workflows."],
 ];
 
@@ -190,11 +190,14 @@ export function Experience() {
     <section id="experience">
       <h2>Experience</h2>
       {jobs.map(([dates, company, role, detail]) => (
-        <div className="job" key={company}>
-          <small>{dates}</small>
-          <div><h3>{company}</h3><span>{role}</span></div>
-          {detail && <p>{detail}</p>}
-        </div>
+        <details key={company}>
+          <summary>
+            <small>{dates}</small>
+            <strong>{company}</strong>
+            <span>{role}</span>
+          </summary>
+          <p>{detail}</p>
+        </details>
       ))}
     </section>
   );

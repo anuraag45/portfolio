@@ -1,4 +1,4 @@
-import { studies, type Study } from "./research";
+import { type Study } from "./research";
 
 const metrics = [
   { title: "Matches", counts: [13, 8, 19], note: "Six of the quote gate’s eight matches came from asking when clarification was required." },
@@ -58,39 +58,18 @@ function Investigation({ study }: { study: Study }) {
   );
 }
 
-const entries = [
-  [studies[1], "Cashback verification"],
-  [studies[2], "Grounded tailoring"],
-  [studies[0], "Customer intelligence"],
-] as const;
-
-export function ResearchIndex() {
-  return (
-    <section id="research" className="journal">
-      <h2>Independent Research</h2>
-      <div className="notebook gallery">
-        <div role="group" aria-label="Choose a study" className="indexList">
-          {entries.map(([study, label], i) => (
-            <button key={study.slug} data-show={study.slug} aria-pressed={i === 0} aria-controls={study.slug}>
-              <small>0{i + 1}</small><span>{label}</span>
-            </button>
-          ))}
-        </div>
-        {entries.map(([study], i) => (
-          <div key={study.slug} id={study.slug} className="leaf" data-shot={study.slug} hidden={i !== 0}>
-            <small>{study.category} · {study.status}</small>
-            <h3>{study.title}</h3>
-            <Investigation study={study} />
-            <div className="links">
-              <a href={"/research/" + study.slug + "/"}>Read study ↗</a>
-              <a href={"/studies/" + study.slug + ".pdf"}>PDF ↗</a>
-              {study.file && <a href={"/studies/" + study.file}>{study.label} ↓</a>}
-            </div>
-          </div>
-        ))}
+export function CashbackChart() {
+  return <div className="matches">
+    <small>Matches · synthetic cases</small>
+    {["Direct", "Quote check", "Fields only*"].map((label, i) => (
+      <div className="resultLine" key={label}>
+        <span>{label}</span>
+        <div><i style={{width: metrics[0].counts[i] / 24 * 100 + "%"}} /></div>
+        <b>{metrics[0].counts[i]}/24</b>
       </div>
-    </section>
-  );
+    ))}
+    <small>*Post-hoc replay</small>
+  </div>;
 }
 
 function Outcomes() {
@@ -115,7 +94,7 @@ function Outcomes() {
 export function StudyPage({ study }: { study: Study }) {
   return (
     <article className="study">
-      <a className="back" href="/#research">← Independent Research</a>
+      <a className="back" href="/research/">← Independent Research</a>
       <small>{study.category} · {study.status}</small>
       <h1>{study.title}</h1>
       <small>Anuraag Sharma · Independent {study.file ? "study" : "protocol"}</small>
@@ -124,6 +103,7 @@ export function StudyPage({ study }: { study: Study }) {
         <a href={"/studies/" + study.slug + ".pdf"}>{study.file ? "Research brief" : "Study protocol"} · PDF</a>
         {study.file && <a href={"/studies/" + study.file}>{study.label} ↗</a>}
       </div>
+      <Investigation study={study} />
       <blockquote>{study.finding}</blockquote>
       {study.sections.map(([title, body], index) => (
         <div key={title}>
@@ -135,9 +115,9 @@ export function StudyPage({ study }: { study: Study }) {
       <p>{study.limit}</p>
       <p>{study.disclosure}</p>
       {study.slug === "cashback-verification" && (
-        <p>Policy sources · <a href="https://cugrendrer.axisbank.com/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf">Axis Bank revision, June 2025</a> and <a href="https://www.axisbank.com/docs/default-source/default-document-library/cashback-tncs---final.pdf">cashback terms, p. 6</a>. The policy evaluation draws on <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>.</p>
+        <p>Policy sources · <a href="https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf">Axis Bank revision, June 2025</a> and <a href="https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf">cashback terms, p. 6</a>. The policy evaluation draws on <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>.</p>
       )}
-      <a className="back" href="/#research">All independent studies ↑</a>
+      <a className="back" href="/research/">All independent studies →</a>
     </article>
   );
 }

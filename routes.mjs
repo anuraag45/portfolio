@@ -22,6 +22,8 @@ for (const [route, title, description, slug] of [
     "Anuraag Sharma | AI evaluation and backend engineering",
     "Anuraag Sharma builds LLM evaluation tools, applied AI products and transactional backends. Explore independent research on AI reliability and business decisions.",
   ],
+  ["work", "Projects", "Ten engineering projects by Anuraag Sharma, with case studies, implementation details and test results."],
+  ["research", "Independent research", "Explore Anuraag Sharma’s research on AI reliability, agent systems and B2B customer intelligence."],
   ["save8", "Save8 | AI engineering", "Anuraag Sharma’s experience in AI engineering and independent research on cashback eligibility."],
   ["404", "Page not found", "Return to the engineering portfolio."],
   ...studies.map((study) => ["research/" + study.slug, study.title, study.abstract]),

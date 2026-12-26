@@ -2,6 +2,7 @@ import { startGreeting } from "./greeting";
 import "@fontsource-variable/ibm-plex-sans/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./archive.css";
+import "./portfolio.css";
 import { policies, notes, outcomePaths } from "./chart";
 
 const root = document.getElementById("root")!;
@@ -17,10 +18,8 @@ if (import.meta.env.DEV) {
   });
 } else if (root.dataset.route !== path && root.dataset.route !== "/404") {
   // Vite preview can fall back to the homepage for routes without a slash.
-  const target = Array.from(
-    root.querySelectorAll<HTMLAnchorElement>("a[href]"),
-  ).find((a) => a.pathname === path + "/" && a.origin === location.origin);
-  if (target && path && location.pathname !== path + "/")
+  const target = /^\/(?:work|research)(?:\/[^/]+)?$/.test(path) || path === "/save8";
+  if (target && location.pathname !== path + "/")
     location.replace(path + "/" + location.search + location.hash);
   else
     root.querySelector("main")!.innerHTML =
