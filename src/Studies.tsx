@@ -192,21 +192,13 @@ export function Experience() {
       <ol className="career">
         {jobs.map(([dates, company, role, detail]) => (
           <li key={company}>
-            <small>
-              {dates}
-              {company === "Smeron" && (
-                <span className="employerLogo smeron">
-                  <img src="/smeron.png" width="160" height="60" alt="" loading="lazy" />
-                </span>
-              )}
-              {company === "Alphatech Automation" && (
-                <span className="employerLogo alphaTech">
-                  <img src="/alpha-tech-automation.png" width="238" height="170" alt="" loading="lazy" />
-                </span>
-              )}
-            </small>
+            <small>{dates}</small>
             <div>
-              <h3>{company}</h3>
+              <h3>
+                {company === "Smeron" ? <span className="smeron">Smer<span>o</span>n</span>
+                  : company === "Alphatech Automation" ? <span className="alphaTech">Alpha Tech <span>Automation</span></span>
+                  : company}
+              </h3>
               <strong>{role}</strong>
               <p>{detail}</p>
             </div>

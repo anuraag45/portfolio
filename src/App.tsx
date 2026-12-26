@@ -79,6 +79,7 @@ function Home() {
       <section className="intro">
         <div>
           <h1>Anuraag Sharma<span>.</span></h1>
+          <p>Some questions deserve a codebase.</p>
           <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#research">Research</a></div>
         </div>
         <GreetingLoop />

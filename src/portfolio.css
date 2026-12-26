@@ -11,6 +11,7 @@ main .intro h1 {
   margin: 0 0 16px;
   letter-spacing: -.064em;
 }
+main .intro p { margin: 0; color: var(--ink); font-size: clamp(18px,1.6vw,24px); }
 .intro .heroLinks { margin-top: 24px; gap: 24px; font-size: 16px; }
 .heroLinks a { padding: 10px 0; }
 .intro .heroLinks a:first-child {
@@ -227,36 +228,19 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
   display: grid;
   grid-template-columns: clamp(180px, 23%, 260px) 1fr;
 }
-.career small {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 5px;
-  font-size: 14px;
+.career small { padding-top: 5px; font-size: 14px; }
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
 }
-/* Frame the supplied wordmarks without the surrounding website controls. */
-.employerLogo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 100px;
-  height: 52px;
-  background: white;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.employerLogo img { max-width: none; }
-.smeron img {
-  width: 100px;
-  height: 26px;
-  object-fit: none;
-  object-position: -45px -18px;
-}
-.alphaTech img { width: 122px; transform: translate(-15px,-19px); }
-@media (min-width: 721px) and (max-width: 959px) {
-  .career small { flex-direction: column; align-items: start; justify-content: start; gap: 16px; }
-}
+.career h3 { display: flex; align-items: center; }
+.smeron, .alphaTech { font-family: Manrope, sans-serif; }
+.smeron { font-weight: 800; font-size: 1.13em; letter-spacing: -.06em; }
+.smeron span { color: #ff5845; }
+.alphaTech { display: inline-grid; color: #63c9f1; font-weight: 700; line-height: 1.05; }
+.alphaTech span { color: #ffac54; text-transform: uppercase; font-size: .36em; letter-spacing: .41em; margin: .36em -.41em 0 0; text-align: right; }
 .career li > div { position: relative; padding-left: 32px; }
 .career li:not(:last-child) > div { padding-bottom: 32px; }
 .career li:not(:last-child) > div::before {
@@ -311,10 +295,10 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
   .notebook .investigation h3 { margin: 8px 0; }
   .studyLink { margin: 0; }
   .career li { display: block; position: relative; padding-left: 24px; }
-  .career small { min-height: 58px; padding: 0 0 6px; }
+  .career small { display: block; padding: 0 0 6px; }
   .career li > div { position: static; padding-left: 0; }
-  .career li > div::after { left: 0; top: 20px; }
-  .career li:not(:last-child) > div::before { left: 5px; top: 25px; }
+  .career li > div::after { left: 0; top: 5px; }
+  .career li:not(:last-child) > div::before { left: 5px; top: 10px; }
 }
 
 footer { border-color: var(--rule); padding: 28px 0; }
