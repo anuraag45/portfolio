@@ -6,16 +6,9 @@ main .intro {
   padding-block: clamp(24px, 2.6vw, 48px);
   align-items: center;
 }
-.intro > div > small {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 15px;
-  color: var(--accent);
-}
-.intro > div > small::before { content: none; }
 main .intro h1 {
   font-size: min(5.12vw, 80px);
-  margin: 12px 0 16px;
+  margin: 0 0 16px;
   letter-spacing: -.064em;
 }
 main .intro p { font-size: clamp(18px, 1.6vw, 24px); margin: 0; color: var(--ink); max-width: none; }
@@ -149,7 +142,6 @@ footer .signoff { font-size: 21px; }
   .projects > div, .researchGrid > div { grid-column: 1/-1; }
   .sectionTitle a { font-size: 14px; }
   .sectionTitle h2 { font-size: clamp(26px, 7.2vw, 34px); }
-  .intro > div > small { font-size: 14px; }
   header { padding-block: 8px; }
   .intro p { text-wrap: balance; }
 }

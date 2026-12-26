@@ -78,7 +78,6 @@ function Home() {
     <>
       <section className="intro">
         <div>
-          <small>AI Lead at Smeron</small>
           <h1>Anuraag Sharma<span>.</span></h1>
           <p>I build AI systems. Then I try to break them.</p>
           <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#research">Research</a></div>
