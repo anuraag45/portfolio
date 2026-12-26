@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.520
+The dashed line marks the injected CPU fault.
+
+00:00:03.520 --> 00:00:06.520
+Scrub through recorded Redis disk activity.
+
+00:00:06.520 --> 00:00:11.360
+Select a service to inspect its metrics and logs.
+
+00:00:11.360 --> 00:00:16.280
+Compare the revised service ranks with the BARO baseline.
+
+00:00:16.280 --> 00:00:18.280
+Switch to a network delay incident.
+
+00:00:18.280 --> 00:00:22.000
+Reranking showed no gain on development cases. Holdout pending.

@@ -13,8 +13,10 @@ if (import.meta.env.DEV) {
     import("react"),
     import("react-dom/client"),
     import("./App"),
-  ]).then(([react, dom, mod]) => {
-    dom.createRoot(root).render(react.createElement(mod.default, { path }));
+    import("react-dom"),
+  ]).then(([react, dom, mod, { flushSync }]) => {
+    flushSync(() => dom.createRoot(root).render(react.createElement(mod.default, { path })));
+    startDemos();
   });
 } else if (root.dataset.route !== path && root.dataset.route !== "/404") {
   // Vite preview can fall back to the homepage for routes without a slash.
@@ -26,14 +28,62 @@ if (import.meta.env.DEV) {
       "<article><h1>Page not found</h1><a href='/'>Return to work</a></article>";
 }
 
+function startDemos() {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const videos = root.querySelectorAll<HTMLVideoElement>(".demoLoop video, article .walkthrough video");
+  for (const video of videos) {
+    video.muted = true;
+    const preview = video.closest(".demoLoop");
+    if (preview) {
+      const control = preview.querySelector<HTMLButtonElement>("[data-toggle-demo]")!;
+      const caption = preview.querySelector(".demoCaption span")!;
+      const track = video.textTracks[0];
+      // Render the VTT at body-text size, independent of the frame width.
+      track.mode = "hidden";
+      const update = () => {
+        const cue = (track.activeCues?.[0] ?? track.cues?.[0]) as VTTCue | undefined;
+        if (cue) caption.textContent = cue.text;
+      };
+      track.oncuechange = update;
+      video.querySelector("track")!.onload = update;
+      update();
+      const sync = () => {
+        preview.classList.toggle("playing", !video.paused);
+        control.setAttribute("aria-label", (video.paused ? "Play " : "Pause ") + control.dataset.toggleDemo + " walkthrough");
+      };
+      video.onplaying = video.onpause = sync;
+      control.onclick = () => {
+        if (video.paused) void video.play().catch(sync);
+        else video.pause();
+      };
+    }
+    const applyPreference = () => {
+      if (motion.matches) video.pause();
+      else void video.play().catch(() => { /* Manual playback remains available. */ });
+    };
+    motion.addEventListener("change", applyPreference);
+    applyPreference();
+  }
+}
+if (import.meta.env.PROD) startDemos();
+
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
   if (!button) return;
   if (button.dataset.demo) {
     const dialog = document.getElementById("demo-" + button.dataset.demo) as HTMLDialogElement;
     const video = dialog.querySelector("video")!;
+    const preview = button.querySelector("video")!;
+    const resume = !preview.paused;
+    preview.pause();
     dialog.showModal();
-    dialog.onclose = () => video.pause();
+    video.muted = true;
+    video.currentTime = preview.currentTime;
+    dialog.onclose = () => {
+      video.pause();
+      preview.currentTime = video.currentTime;
+      if (resume) void preview.play().catch(() => {});
+    };
     void video.play().catch(() => { /* Native controls remain available. */ });
     return;
   }

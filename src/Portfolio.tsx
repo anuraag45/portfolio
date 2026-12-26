@@ -1,8 +1,7 @@
 import { projects } from "./collection";
 import { studies } from "./research";
 import { CashbackChart } from "./Journal";
-import { Timeline } from "./Evidence";
-import { policies, outcomePaths } from "./chart";
+import { policies } from "./chart";
 
 const project = (slug: string) => projects.find(p => p.slug === slug)!;
 const study = (slug: string) => studies.find(s => s.slug === slug)!;
@@ -20,9 +19,6 @@ function Heading({title, index}: {title: string; index: "projects" | "research"}
   </div>;
 }
 
-const durations: Record<string, string> = {
-  evalforge:"0:19", meridian:"0:19", "whatsapp-automation":"0:29", webbench:"0:18", tracepilot:"0:21",
-};
 const demos: Record<string, string> = {
   evalforge: "Compare two synthetic runs on 80 cases. Exact match drops from 90% to 60%. Open the refund example to see the candidate abstain.",
   meridian: "A sanitized review follows a completion claim to a skipped test and an unchecked requirement in the source files.",
@@ -34,22 +30,39 @@ const demos: Record<string, string> = {
 export function Walkthrough({slug}: {slug: string}) {
   if (!demos[slug]) return null;
   return <figure className="walkthrough">
-    <video controls playsInline preload="none" width="1280" height="800"
+    <video controls muted loop playsInline preload="none" width="1280" height="800"
       poster={"/demos/"+slug+".jpg"} src={"/demos/"+slug+".mp4"}
-      aria-label={project(slug).name+" workflow"} aria-describedby={"summary-"+slug} />
+      aria-label={project(slug).name+" workflow"} aria-describedby={"summary-"+slug}>
+      <track kind="captions" srcLang="en" label="English" src={"/demos/"+slug+".vtt"} />
+    </video>
     <figcaption id={"summary-"+slug}>{demos[slug]}</figcaption>
   </figure>;
 }
 
-function Play({slug, cover=false}: {slug:string; cover?:boolean}) {
-  if (!demos[slug]) return null;
+function Preview({slug}: {slug:string}) {
   const title=project(slug).name;
   return <>
-    <button className={cover ? "play cover" : "play"} data-demo={slug}
-      aria-label={"Watch "+title+" workflow, "+durations[slug]} aria-haspopup="dialog">
-      {cover && <img src={"/demos/"+slug+".jpg"} width="1280" height="720" alt="" loading="lazy" />}
-      <span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>{durations[slug]}</span>
-    </button>
+    <div className="demoLoop">
+      <button className="expandDemo" data-demo={slug} aria-haspopup="dialog"
+        aria-label={"Expand "+title+" walkthrough"}>
+        <video muted loop playsInline preload="none" width="800" height="450"
+          poster={"/demos/"+slug+".jpg"} src={"/demos/inline/"+slug+".mp4"} aria-hidden="true">
+          <track kind="captions" srcLang="en" label="English" src={"/demos/"+slug+".vtt"} />
+        </video>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+        </svg>
+      </button>
+      <div className="demoCaption">
+        <button data-toggle-demo={title} aria-label={"Play "+title+" walkthrough"}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path className="resume" d="M3 1 15 8 3 15Z"/>
+            <path className="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+          </svg>
+        </button>
+        <span>{title} walkthrough</span>
+      </div>
+    </div>
     <dialog id={"demo-"+slug} aria-label={title+" walkthrough"}>
       <div className="playerBar">
         <strong>{title}</strong>
@@ -91,24 +104,12 @@ export function SelectedProjects() {
         <div key={slug} className={slug}>
           <a href={"/work/"+slug+"/"}><h3>{project(slug).name} <Arrow /></h3></a>
           <p>{line}</p>
-          {visual ? <a className="scene" href={"/work/"+slug+"/"}>{visual}</a> : <Play slug={slug} cover />}
+          {visual ? <a className="scene" href={"/work/"+slug+"/"}>{visual}</a> : <Preview slug={slug} />}
           {result && <small>{result}</small>}
         </div>
       )}
     </div>
   </section>;
-}
-
-function Matrix() {
-  const count = policies[0][1];
-  const {solved, missed} = outcomePaths(count);
-  return <div className="matrix">
-    <svg viewBox="0 0 478 158" role="img" aria-label={`Evidence routing, grouped by outcome. Crosses mark ${240 - count} missed tasks.`}>
-      <path fill="currentColor" d={solved} />
-      <path fill="none" stroke="var(--accent)" strokeWidth="2" d={missed} />
-    </svg>
-    <small>{count}/240 synthetic holdout tasks solved</small>
-  </div>;
 }
 
 function Revision() {
@@ -129,7 +130,7 @@ const investigations = {
   webbench: {
     title: project("webbench").name, status: "Completed synthetic benchmark",
     line: "Same answers, less work?",
-    chart: <Matrix />,
+    note: policies[0][1]+"/240 synthetic holdout tasks solved",
   },
   "grounded-resume-tailoring": {
     title: study("grounded-resume-tailoring").title, status: "Ongoing protocol",
@@ -139,7 +140,7 @@ const investigations = {
   tracepilot: {
     title: project("tracepilot").name, status: "Development results",
     line: "Better diagnoses with telemetry?",
-    chart: <Timeline compact />, note: "Rule-based reranking showed no development gains. Holdout pending.",
+    note: "Rule-based reranking showed no development gains. Holdout pending.",
   },
   "customer-intelligence": {
     title: study("customer-intelligence").title, status: "Desk research",
@@ -159,7 +160,9 @@ export function IndependentResearch() {
         return <div key={slug} id={slug}>
           <a href={researchLink(slug)}><h3>{item.title} <Arrow /></h3></a>
           <p>{item.line}</p>
-          <div className="evidence"><a href={researchLink(slug)}>{item.chart}</a><Play slug={slug} /></div>
+          {"chart" in item
+            ? <div className="evidence"><a href={researchLink(slug)}>{item.chart}</a></div>
+            : <Preview slug={slug} />}
           {"note" in item && <small>{item.note}</small>}
         </div>;
       })}
