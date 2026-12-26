@@ -882,17 +882,8 @@ footer .signoff {
 }
 .investigation .choices { gap: 0 22px; }
 .investigation p { margin: 15px 0 5px; max-width: 60ch; }
-.resultLine {
-  display: grid;
-  grid-template-columns: 12ch 1fr 5ch;
-  gap: 15px;
-  align-items: center;
-  font: 14px/2.3 var(--mono);
-}
-.resultLine div, .stepTrack i { background: var(--rule); height: 7px; }
-.resultLine i { display: block; height: 100%; background: var(--muted); transform-origin: left; }
-.resultLine:nth-child(2) i, .stepTrack .chosen { background: var(--accent); }
-.resultLine b { text-align: right; font-weight: 400; }
+.stepTrack i { background: var(--rule); height: 7px; }
+.stepTrack .chosen { background: var(--accent); }
 .accounts,.stepTrack { display: flex; gap: 4px; }
 .stepTrack i,.accounts span { flex: 1; }
 .accounts span { font: 13px/3 var(--mono); text-align: center; background: var(--surface); }
@@ -915,16 +906,12 @@ footer .signoff {
 .ragSummary strong { font-size: clamp(20px,2.1vw,36px); }
 .ragSummary div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); }
 .ragSummary span, .ragSummary code { color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .resultLine i { animation: connect .36s ease-out; }
-}
 @media (max-width: 850px) {
   .greeting { margin-top: 16px; }
   .paper, .item { padding-block: 22px; }
   .intro { padding-block: 26px; }
 }
 @media (max-width: 560px) {
-  .resultLine { font-size: 12px; gap: 8px; }
   .accounts span { font-size: 10px; }
   .accounts { gap: 2px; }
   .investigation .choices { gap: 0 13px; }

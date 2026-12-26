@@ -1,6 +1,6 @@
 import { projects } from "./collection";
 import { studies } from "./research";
-import { CashbackChart } from "./Journal";
+import { CashbackChart, ResumeReview } from "./Journal";
 import { policies } from "./chart";
 
 const project = (slug: string) => projects.find(p => p.slug === slug)!;
@@ -110,19 +110,11 @@ export function SelectedProjects() {
   </section>;
 }
 
-function Revision() {
-  return <div className="revision">
-    <div><small>Original</small><span>Built APIs.</span></div>
-    <div><small>Suggested edit</small><span>Built APIs <del>in Rust</del>.</span></div>
-  </div>;
-}
-
 const investigations = {
   "cashback-verification": {
     title: study("cashback-verification").title, status: "Completed experiment",
-    line: "Does checking quotes lead to better cashback picks?",
-    note: "Checking quotes eliminated wrong picks but led to 16 unnecessary questions.",
-    caption: "Fields only · Post-hoc replay on the same 24 cases.",
+    line: "Did verification improve cashback decisions?",
+    note: "Wrong picks fell from 11 to zero, but the model asked 16 unnecessary questions.",
     chart: <CashbackChart />,
   },
   webbench: {
@@ -132,8 +124,9 @@ const investigations = {
   },
   "grounded-resume-tailoring": {
     title: study("grounded-resume-tailoring").title, status: "Ongoing protocol",
-    line: "Can AI tailor a résumé without inventing experience?",
-    chart: <Revision />, caption: "Illustration · The draft adds a skill the source never mentions.", note: "I’m testing whether rewrites stay faithful to the source. All 30 draft pairs await human review.",
+    line: "When does a résumé edit overstate experience?",
+    note: "I’m testing whether AI can tailor a résumé without inventing experience. All 30 draft pairs await human review.",
+    chart: <ResumeReview />,
   },
   tracepilot: {
     title: project("tracepilot").name, status: "Development results",
@@ -165,12 +158,7 @@ export function IndependentResearch() {
               View study <Arrow />
             </a>
           </div>
-          {"chart" in item
-            ? <a className="staticPreview" href={href}>
-                {item.chart}
-                <span className="demoCaption">{item.caption}</span>
-              </a>
-            : <Preview slug={slug} />}
+          {"chart" in item ? item.chart : <Preview slug={slug} />}
         </div>;
       })}
     </div>
