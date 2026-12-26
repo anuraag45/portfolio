@@ -113,7 +113,8 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
 .study .experiment { max-width: 680px; }
 .exampleSwitch {
   display: flex;
-  gap: clamp(12px, 5cqw, 28px);
+  align-items: center;
+  gap: clamp(8px, 4cqw, 24px);
   padding-inline: 6%;
   border-bottom: 1px solid #ffffff24;
 }
@@ -127,6 +128,21 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
 }
 .exampleSwitch button:is(:hover,[aria-pressed=true]) { color: var(--highlight); border-color: currentColor; }
 .exampleSwitch button:focus-visible { outline-offset: -3px; }
+.exampleSwitch .cycleToggle {
+  flex: 0 0 44px;
+  margin-left: -6px;
+  padding: 0;
+  border: none;
+  color: var(--highlight);
+}
+.cycleToggle svg { display: block; margin: auto; }
+.cycleToggle .pause, .cycling .cycleToggle .resume { display: none; }
+.cycling .cycleToggle .pause { display: block; }
+.cycleTime { stroke-dasharray: 1; stroke-dashoffset: 1; }
+@container (max-width: 340px) {
+  .exampleSwitch { gap: 8px; padding-inline: 4%; }
+  .exampleSwitch button { font-size: 13px; }
+}
 .experiment > [aria-live] { display: grid; }
 .experiment [data-shot] { grid-area: 1/1; padding: 5% 6%; min-width: 0; }
 .experiment [data-shot][hidden] { display: block; visibility: hidden; }
@@ -195,6 +211,10 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
 }
 .marginNote b { display: block; color: var(--highlight); margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) {
+  .cycleTime.counting { animation: readTime var(--reading-time) linear forwards; }
+  @keyframes readTime { to { stroke-dashoffset: 0; } }
+  .experiment [data-shot] { transition: opacity .32s ease, transform .32s ease, visibility .32s; }
+  .experiment [data-shot][hidden] { opacity: 0; transform: translateY(5px); pointer-events: none; }
   .experiment [data-shot]:not([hidden]) .excerpt path { stroke-dasharray: 1; animation: annotate .6s ease-out; }
   .experiment [data-shot]:not([hidden]) .caseStrip { animation: revealCases .48s ease-out; }
   @keyframes annotate { from { stroke-dashoffset: 1; } }
@@ -233,6 +253,28 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
 .career li:first-child > div::after { background: var(--accent); }
 .career h3 { font-size: clamp(24px, 2vw, 30px); letter-spacing: -.03em; line-height: 1.15; }
 .career strong { display: block; margin: 6px 0; font-weight: 450; letter-spacing: 0; line-height: 1.35; color: var(--accent); }
+@media (min-width: 960px) {
+  #experience h2 { margin-bottom: 32px; }
+  .career {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    column-gap: clamp(28px, 3.5vw, 64px);
+    border-top: 1px solid var(--rule);
+  }
+  .career li {
+    position: relative;
+    grid-row: span 4;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+  }
+  .career li > div { display: contents; }
+  .career li:not(:last-child) > div::before { content: none; }
+  .career li > div::after { top: -6px; left: 0; box-shadow: 0 0 0 5px var(--paper); }
+  .career small { padding: 20px 0 10px; }
+  .career h3 { text-wrap: balance; }
+  .career strong { margin: 6px 0 14px; }
+  .career p { font-size: clamp(16px,1.14vw,17px); text-wrap: pretty; }
+}
 .library a { display: grid; gap: 12px; align-items: center; }
 .library strong { font-size: clamp(20px,1.6vw,26px); letter-spacing: -.025em; }
 .library a > span:not(.arrow) { color: var(--muted); }

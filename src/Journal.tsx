@@ -54,6 +54,14 @@ function Investigation({ study }: { study: Study }) {
 
 function ExampleSwitch({ labels, name }: { labels: string[]; name: string }) {
   return <div className="exampleSwitch" role="group" aria-label={name}>
+    <button className="cycleToggle" hidden aria-label={"Play " + name + " examples"}>
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" opacity=".28" />
+        <circle className="cycleTime" cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="2" pathLength="1" transform="rotate(-90 16 16)" />
+        <path className="resume" d="M13 10 23 16 13 22Z" />
+        <path className="pause" d="M11 10h3v12h-3zm7 0h3v12h-3z" />
+      </svg>
+    </button>
     {labels.map((label, i) => (
       <button key={label} data-show={label} aria-pressed={i === 0}>{label}</button>
     ))}

@@ -85,8 +85,8 @@ function Home() {
         <GreetingLoop />
       </section>
       <SelectedProjects />
-      <IndependentResearch />
       <Experience />
+      <IndependentResearch />
     </>
   );
 }
@@ -200,8 +200,8 @@ export default function App({ path }: { path: string }) {
         </a>
         <nav>
           <a href={path ? "/work/" : "#work"}>Projects</a>
-          <a href={path ? "/research/" : "#research"}>Research</a>
           <a href="/#experience">Experience</a>
+          <a href={path ? "/research/" : "#research"}>Research</a>
         </nav>
       </header>
       <main>

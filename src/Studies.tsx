@@ -180,7 +180,7 @@ export function ExtractionStudy() {
   );
 }
 const jobs = [
-  ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I lead a two-person AI team building personalized outreach and follow-ups for sales reps. I deployed LLM-based email routing and refined the workflows using staff feedback."],
+  ["Aug 2026 – Present", "Smeron", "Lead of Artificial Intelligence", "I lead a two-person AI team building personalized sales outreach and follow-ups. I deployed LLM-based email routing and refined the workflows with staff feedback."],
   ["Feb 2025 – Jul 2026", "Freelance", "Software Development", "I worked directly with businesses to turn loosely defined problems into working software."],
   ["Jun 2025", "Alphatech Automation", "Artificial Intelligence Intern", "I connected sensors and actuators to software through IoT data pipelines and automated workflows."],
 ];
