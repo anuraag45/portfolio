@@ -1,12 +1,12 @@
+import { Walkthrough, Library, SelectedProjects, IndependentResearch } from "./Portfolio";
 import { Save8 } from "./Save8";
-import { ResearchIndex, StudyPage } from "./Journal";
+import { StudyPage } from "./Journal";
 import { studies } from "./research";
 import { startGreeting } from "./greeting";
 import { projects, type Project } from "./collection";
 import {
   Gallery,
   forge,
-  Timeline,
   Workflow,
   Gate,
   TraceStudy,
@@ -20,18 +20,9 @@ import {
   Experience,
 } from "./Studies";
 const link = (p: Project) => "/work/" + p.slug + "/";
-const [evalforge, web, trace] = projects;
-function Read({ p }: { p: Project }) {
-  return (
-    <a
-      className="read"
-      href={link(p)}
-      aria-label={"Read case study for " + p.name}
-    >
-      Read case study <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
+const [evalforge, web, trace] = ["evalforge", "webbench", "tracepilot"].map(
+  slug => projects.find(p => p.slug === slug)!,
+);
 function GatePreview() {
   return (
     <aside className="gallery example" aria-label="EvalForge example">
@@ -64,19 +55,6 @@ function GatePreview() {
   );
 }
 
-function ProjectSignal({ project }: { project: Project }) {
-  const signals: Record<string, string[]> = {
-    meridian: ["Synthetic challenge", "0 / 49", "false approvals after refinement"],
-    "whatsapp-automation": ["Local contention test", "100 → 1", "competing requests → assigned agent"],
-    bitelens: ["Meal photo · source build", "Review before save", "Validate fields, then edit portions"],
-  };
-  const signal = signals[project.slug];
-  if (!signal) return <Workflow p={project} />;
-  return <a href={link(project)} className="signalLink">
-    <small>{signal[0]}</small><strong>{signal[1]}</strong><small>{signal[2]}</small>
-  </a>;
-}
-
 function GreetingLoop() {
   return (
     <nav className="greeting" aria-label="Connect and explore">
@@ -100,94 +78,15 @@ function Home() {
     <>
       <section className="intro">
         <div>
-          <small>Lead of Artificial Intelligence at Smeron</small>
           <h1>Anuraag Sharma<span>.</span></h1>
-          <p>I build AI products and the backend systems behind them. My research asks when to trust a model’s answer and how to catch a failure before release.</p>
-          <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#experience">Experience</a></div>
+          <p>Some questions deserve a codebase.</p>
+          <div className="heroLinks links"><a href="#work">Explore work ↓</a><a href="#research">Research</a></div>
         </div>
         <GreetingLoop />
       </section>
-      <div id="work" className="feature">
-        <div className="pitch">
-          <small>{evalforge.field}</small>
-          <h2>EvalForge</h2>
-          <p>{evalforge.summary}</p>
-          <Read p={evalforge} />
-          <a className="demo" href="https://github.com/anuraag45/evalforge#readme">Run the offline example ↗</a>
-          <div className="measurement">
-            <strong>
-              1,000 fixtures <i>/</i> 11 s
-            </strong>
-            <small>Local fixture run</small>
-          </div>
-        </div>
-        <Gallery images={[forge[1], forge[2], forge[3], forge[0]]} label="Explore EvalForge" />
-      </div>
-      <ResearchIndex />
-      <section id="engineering-research">
-        <h2>Engineering experiments</h2>
-        <div className="paper">
-          <div>
-            <small>Web retrieval</small>
-            <h3>WebBench</h3>
-            <p>{web.summary}</p>
-            <Read p={web} />
-            <div className="quick links">
-              <a href={web.live}>Live preview ↗</a>
-              <a href="https://github.com/anuraag45/scraper/blob/webbench/docs/research/results.md">Recorded results ↗</a>
-            </div>
-          </div>
-          <Findings />
-        </div>
-        <div className="paper">
-          <div>
-            <small>Root cause analysis</small>
-            <h3>TracePilot</h3>
-            <p>{trace.summary}</p>
-            <Read p={trace} />
-            <a className="demo" href={trace.live}>Replay an incident ↗</a>
-          </div>
-          <Timeline />
-        </div>
-      </section>
-      <section className="selected">
-        <h2>Selected engineering work</h2>
-        {projects.slice(3, 8).map((p) => (
-          <div className="item" key={p.slug}>
-            <div>
-              <small>{p.field}</small>
-              <h3>
-                <a href={link(p)}>{p.name} ↗</a>
-              </h3>
-            </div>
-            <div><p>{p.summary}</p>
-              <div className="quick links">
-                <a href={link(p)}>Case study ↗</a>
-                {p.live && <a href={p.live}>{p.slug === "meridian" ? "Sample reviews" : "Label scanner"} ↗</a>}
-                {p.source && <a href={p.source}>Source ↗</a>}
-              </div>
-            </div>
-            {p.image ? (
-              <a href={link(p)}>
-                <img loading="lazy" src={"/" + p.image} alt={p.alt} />
-              </a>
-            ) : (
-              <ProjectSignal project={p} />
-            )}
-          </div>
-        ))}
-      </section>
+      <SelectedProjects />
       <Experience />
-      <section className="archive">
-        <h2>Project archive</h2>
-        {projects.slice(8).map((p) => (
-          <a className="entry" href={link(p)} key={p.slug}>
-            <strong>{p.name}</strong>
-            <small>{p.field}</small>
-            <span>↗</span>
-          </a>
-        ))}
-      </section>
+      <IndependentResearch />
     </>
   );
 }
@@ -195,10 +94,11 @@ function Case({ p }: { p: Project }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="case">
-      <a className="back" href="/#work">← All work</a>
+      <a className="back" href="/work/">← All projects</a>
       <small>{p.field}</small>
       <h1>{p.name}</h1>
       <p className="lead">{p.product}</p>
+      <Walkthrough slug={p.slug} />
       <div className="links">
         {p.live && (
           <a href={p.live}>
@@ -207,6 +107,8 @@ function Case({ p }: { p: Project }) {
         )}
         {!p.source && !p.live && <small>Private implementation · local demonstration</small>}
         {p.source && <a href={p.source}>GitHub repository ↗</a>}
+        {p === evalforge && <a href={p.source + "#readme"}>Run the offline example ↗</a>}
+        {p === web && <a href="https://github.com/anuraag45/scraper/blob/webbench/docs/research/results.md">Recorded results ↗</a>}
         {p === web && <a href="https://github.com/anuraag45/scraper/blob/webbench/docs/public-results.png">Recorded preview ↗</a>}
       </div>
       {p === evalforge ? (
@@ -297,13 +199,16 @@ export default function App({ path }: { path: string }) {
           </svg>
         </a>
         <nav>
-          <a href="/#work">Work</a>
-          <a href="/#research">Research</a>
+          <a href={path ? "/work/" : "#work"}>Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href={path ? "/research/" : "#research"}>Research</a>
         </nav>
       </header>
       <main>
         {!path ? (
           <Home />
+        ) : path === "/work" || path === "/research" ? (
+          <Library research={path === "/research"} />
         ) : path === "/save8" ? (
           <Save8 />
         ) : study ? (

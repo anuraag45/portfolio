@@ -69,7 +69,7 @@ export const trace = [
   ["cases", "Cases", "Three recorded incidents in the case library."],
   ["benchmark", "Benchmark", "Development rankings and method comparisons."],
 ];
-export function Timeline() {
+export function Timeline({ compact = false }: { compact?: boolean }) {
   const points = incident.points;
   const peak = Math.max(...points.map((p) => p.value));
   const first = points[0].time;
@@ -78,8 +78,8 @@ export function Timeline() {
   return (
     <figure className="signal">
       <div className="row">
-        <strong>Redis disk I/O</strong>
-        <small>CPU fault at 0</small>
+        <strong>{compact ? "Redis I/O" : "Redis disk I/O"}</strong>
+        <small>{compact ? "CPU fault" : "CPU fault at 0"}</small>
       </div>
       <svg
         viewBox="0 0 600 136"
@@ -110,11 +110,11 @@ export function Timeline() {
         />
       </svg>
       <div className="row">
-        <small>−10 min</small>
+        <small>{compact ? "−10m" : "−10 min"}</small>
         <small>0</small>
-        <small>+10 min</small>
+        <small>{compact ? "+10m" : "+10 min"}</small>
       </div>
-      <figcaption>Online Boutique · relative to the recorded peak</figcaption>
+      {!compact && <figcaption>Online Boutique · relative to the recorded peak</figcaption>}
     </figure>
   );
 }
