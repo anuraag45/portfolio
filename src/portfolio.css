@@ -46,14 +46,14 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
   grid-template-columns: repeat(12, minmax(0,1fr));
   gap: 36px clamp(24px, 2.5vw, 40px);
 }
-.projects > a, .researchGrid > a {
+.projects > div, .researchGrid > div {
   display: flex;
   flex-direction: column;
   grid-column: span 6;
   color: var(--ink);
 }
-.projects a:where(.evalforge) { grid-column: span 7; }
-.projects a:where(.meridian) { grid-column: span 5; }
+.projects div:where(.evalforge) { grid-column: span 7; }
+.projects div:where(.meridian) { grid-column: span 5; }
 .projects h3, .researchGrid h3 {
   display: flex;
   justify-content: space-between;
@@ -65,7 +65,7 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
 }
 :is(.projects,.researchGrid) a:hover h3, .library a:hover strong, summary:hover strong { color: var(--accent); }
 :is(.projects,.researchGrid) p { margin: 6px 0 16px; line-height: 1.4; }
-:is(.projects,.researchGrid) a > small { margin-top: 12px; font-size: 14px; color: var(--ink); }
+:is(.projects,.researchGrid) > div > small { margin-top: 12px; font-size: 14px; color: var(--ink); }
 .scene {
   height: clamp(216px, 19vw, 316px);
   display: grid;
@@ -82,18 +82,7 @@ main > section h2 { font-size: clamp(32px, 3.1vw, 48px); margin-bottom: 0; }
   .aegiserp picture { overflow: hidden; position: relative; aspect-ratio: 3.1; border-radius: 4px; }
   .aegiserp img { position: absolute; width: 125%; left: -22.5%; top: 50%; transform: translateY(-61.5%); }
 }
-.meridian .scene { background: #272732; }
-.review { width: 88%; font: 14px/1.5 var(--mono); }
-.review div { padding: 12px 0; }
-.review div:first-child { font: 500 clamp(19px, 1.7vw, 26px)/1.25 "IBM Plex Sans Variable",sans-serif; margin-bottom: 8px; }
-.review div + div { border-top: 1px solid #535365; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; color: #ffb89a; }
-.review span { color: #c4c4da; }
-.whatsapp-automation .scene { background: #172d29; }
-.handoff { display: grid; gap: 8px; width: min(84%, 320px); }
-.handoff small { color: #bad2c9; }
-.handoff span { padding: 8px 14px; background: #314640; border-radius: 12px 12px 12px 0; justify-self: start; font-size: 16px; }
-.handoff span:nth-of-type(odd) { background: #125f4f; border-radius: 12px 12px 0 12px; justify-self: end; }
-.researchGrid > a { border-top: 1px solid var(--rule); padding-top: 20px; }
+.researchGrid > div { border-top: 1px solid var(--rule); padding-top: 20px; }
 .evidence { background: var(--surface); display: grid; align-items: center; min-height: 216px; padding: 20px 6%; }
 .evidence .signal { padding: 0; }
 .evidence .signal svg { margin: 8px 0; max-height: 108px; color: var(--accent); }
@@ -137,12 +126,12 @@ footer .signoff { font-size: 21px; }
 }
 @media (min-width: 721px) {
   main :is(.projects,.researchGrid) { row-gap: 0; }
-  .researchGrid > a, .projects > a { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
-  .researchGrid > a:nth-child(n+3), .projects > a:nth-child(n+3) { margin-top: 36px; }
+  .researchGrid > div, .projects > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+  .researchGrid > div:nth-child(n+3), .projects > div:nth-child(n+3) { margin-top: 36px; }
 }
 @media (max-width: 1050px) {
   main .intro h1 { font-size: 6vw; }
-  .projects > a { grid-column: span 6; }
+  .projects > div { grid-column: span 6; }
   .review { font-size: 13px; }
   .scene { height: 224px; }
 }
@@ -159,7 +148,7 @@ footer .signoff { font-size: 21px; }
   details p { margin-left: 0; }
 }
 @media (max-width: 720px) {
-  .projects > a, .researchGrid > a { grid-column: 1/-1; }
+  .projects > div, .researchGrid > div { grid-column: 1/-1; }
   .scene { height: clamp(204px, 52vw, 288px); }
   .scene:has(img) { height: auto; aspect-ratio: 2.25; }
   .sectionTitle a { font-size: 14px; }
@@ -181,4 +170,45 @@ footer .signoff { font-size: 21px; }
   .sectionTitle { display: contents; }
   main > :is(#work,#research) { display: flex; flex-direction: column; gap: 20px; }
   .sectionTitle a { order: 2; align-self: flex-start; font-size: 16px; }
+}
+.play { display:grid;place-items:center;padding:0;color:#141516;justify-self:center }
+.play span { display:inline-flex;align-items:center;gap:8px;font:600 14px/1.25 "IBM Plex Sans Variable",sans-serif;background:var(--accent);padding:12px 18px;border-radius:24px }
+.play:hover span { background:#ffbf9d }
+.cover {position:relative;overflow:hidden;border-radius:10px;width:100%;background:#192a2d;aspect-ratio:16/9;align-self:center}
+.cover img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover }
+.cover span { position:absolute;bottom:16px;box-shadow:0 4px 20px #10121466 }
+.projects .scene {height:auto;aspect-ratio:16/9;align-self:center}
+.evidence { gap:14px }
+.evidence>a:hover{color:var(--ink)}
+.projects>div,.researchGrid>div {min-width:0}
+.projects>div>a:first-child,.researchGrid>div>a:first-child{display:block}
+.walkthrough video{width:100%;height:auto;display:block;background:#101419;object-fit:contain}
+article .walkthrough {margin:24px 0}
+.walkthrough figcaption{font:15px/1.45 "IBM Plex Sans Variable",sans-serif;color:var(--muted)}
+dialog:has(.walkthrough){padding:0 20px 16px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);width:min(98vw,1152px);max-width:100%;max-height:96dvh;border-radius:12px}
+dialog::backdrop{background:#060809e8}
+body:has(dialog[open]){overflow:hidden}
+.playerBar{display:flex;align-items:center;justify-content:space-between;padding-block:6px}
+.playerBar strong{font-size:22px}
+.playerBar button{font:28px/1 sans-serif;min-width:44px}
+dialog .walkthrough video{max-height:68dvh}
+dialog>a{display:inline-block;margin-top:12px;font-size:16px;color:var(--accent)}
+@media(max-width:720px){
+ .cover span{bottom:10px}
+ dialog:has(.walkthrough){padding-inline:10px}
+ .evidence .play{margin-top:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ dialog:has(.walkthrough){width:100vw;max-height:100dvh;border:0}
+ dialog .walkthrough video{max-height:calc(100dvh - 64px)}
+}
+/* Give the narrower claim review the same stage as the wider chart. */
+@media(min-width:1051px){
+  .projects .meridian .cover{aspect-ratio:auto;align-self:stretch;background:#28223f}
+  .meridian .cover img{object-fit:contain;height:100%;object-position:center}
+}
+@media(max-width:720px){
+ .playerBar strong{font-size:18px}
+ .walkthrough figcaption{font-size:14px}
+ .play span{min-height:44px}
 }

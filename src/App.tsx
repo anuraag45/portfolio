@@ -1,4 +1,4 @@
-import { Library, SelectedProjects, IndependentResearch } from "./Portfolio";
+import { Walkthrough, Library, SelectedProjects, IndependentResearch } from "./Portfolio";
 import { Save8 } from "./Save8";
 import { StudyPage } from "./Journal";
 import { studies } from "./research";
@@ -99,6 +99,7 @@ function Case({ p }: { p: Project }) {
       <small>{p.field}</small>
       <h1>{p.name}</h1>
       <p className="lead">{p.product}</p>
+      <Walkthrough slug={p.slug} />
       <div className="links">
         {p.live && (
           <a href={p.live}>

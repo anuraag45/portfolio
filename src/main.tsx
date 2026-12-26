@@ -29,6 +29,14 @@ if (import.meta.env.DEV) {
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
   if (!button) return;
+  if (button.dataset.demo) {
+    const dialog = document.getElementById("demo-" + button.dataset.demo) as HTMLDialogElement;
+    const video = dialog.querySelector("video")!;
+    dialog.showModal();
+    dialog.onclose = () => video.pause();
+    void video.play().catch(() => { /* Native controls remain available. */ });
+    return;
+  }
   if (button.hasAttribute("data-save-cv")) {
     window.print();
     return;

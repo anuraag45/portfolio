@@ -20,36 +20,55 @@ function Heading({title, index}: {title: string; index: "projects" | "research"}
   </div>;
 }
 
-function Contradiction() {
-  return <div className="review">
-    <div>“All tasks are complete”</div>
-    <div><span>REQ-2</span>Unchecked</div>
-    <div><span>pytest</span>Skipped</div>
-  </div>;
+const durations: Record<string, string> = {
+  evalforge:"0:19", meridian:"0:19", "whatsapp-automation":"0:29", webbench:"0:18", tracepilot:"0:21",
+};
+const demos: Record<string, string> = {
+  evalforge: "Compare two synthetic runs on 80 cases. Exact match drops from 90% to 60%. Open the refund example to see the candidate abstain.",
+  meridian: "A sanitized review follows a completion claim to a skipped test and an unchecked requirement in the source files.",
+  "whatsapp-automation": "The offline engine keeps the Surat order draft through a switch to Gujarati. Confirming 40 kg of turmeric and 60 kg of chilli creates a test enquiry.",
+  webbench: "Two policies solve 226 of 240 synthetic holdout tasks with different modeled costs. Inspect a calibration miss caused by a zero-width space.",
+  tracepilot: "Scrub recorded Redis activity, inspect service evidence and switch incidents. Rule-based reranking showed no improvement on development cases.",
+};
+
+export function Walkthrough({slug}: {slug: string}) {
+  if (!demos[slug]) return null;
+  return <figure className="walkthrough">
+    <video controls playsInline preload="none" width="1280" height="800"
+      poster={"/demos/"+slug+".jpg"} src={"/demos/"+slug+".mp4"}
+      aria-label={project(slug).name+" workflow"} aria-describedby={"summary-"+slug} />
+    <figcaption id={"summary-"+slug}>{demos[slug]}</figcaption>
+  </figure>;
 }
 
-function Handoff() {
-  return <div className="handoff">
-    <small>Reconstruction</small>
-    <span lang="hi">10 किलो</span>
-    <span>10 kg confirmed.</span>
-    <span>Agent, please</span>
-  </div>;
+function Play({slug, cover=false}: {slug:string; cover?:boolean}) {
+  if (!demos[slug]) return null;
+  const title=project(slug).name;
+  return <>
+    <button className={cover ? "play cover" : "play"} data-demo={slug}
+      aria-label={"Watch "+title+" workflow, "+durations[slug]} aria-haspopup="dialog">
+      {cover && <img src={"/demos/"+slug+".jpg"} width="1280" height="720" alt="" loading="lazy" />}
+      <span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>{durations[slug]}</span>
+    </button>
+    <dialog id={"demo-"+slug} aria-label={title+" walkthrough"}>
+      <div className="playerBar">
+        <strong>{title}</strong>
+        <form method="dialog"><button aria-label="Close video">×</button></form>
+      </div>
+      <Walkthrough slug={slug} />
+      <a href={"/work/"+slug+"/"}>Open case study <Arrow /></a>
+    </dialog>
+  </>;
 }
 
 const featured = [
   {
     slug: "evalforge", line: "Catch AI regressions before release.",
     result: "1,000 synthetic fixtures · 11s locally",
-    visual: <picture>
-      <source media="(max-width: 478px), (min-width: 721px) and (max-width: 980px)" srcSet="/comparison-small.png" width="716" height="386" />
-      <img src="/comparison.png" width="1135" height="386" alt="EvalForge compares 90% and 60% exact matches. Four of eight release checks failed." />
-    </picture>,
   },
   {
     slug: "meridian", line: "Did the agent run tests?",
     result: "Refined rules · 0/49 false approvals on reused invalid synthetic cases",
-    visual: <Contradiction />,
   },
   {
     slug: "aegiserp", line: "Approve AI-drafted purchases.",
@@ -59,9 +78,8 @@ const featured = [
     </picture>,
   },
   {
-    slug: "whatsapp-automation", line: "Multilingual order handoffs.",
+    slug: "whatsapp-automation", line: "Switch languages mid-order.",
     result: "Local contention test · 100 claims, one agent",
-    visual: <Handoff />,
   },
 ];
 
@@ -70,12 +88,12 @@ export function SelectedProjects() {
     <Heading title="Selected projects" index="projects" />
     <div className="projects">
       {featured.map(({slug, line, result, visual}) =>
-        <a key={slug} className={slug} href={"/work/" + slug + "/"}>
-          <h3>{project(slug).name} <Arrow /></h3>
+        <div key={slug} className={slug}>
+          <a href={"/work/"+slug+"/"}><h3>{project(slug).name} <Arrow /></h3></a>
           <p>{line}</p>
-          <div className="scene">{visual}</div>
+          {visual ? <a className="scene" href={"/work/"+slug+"/"}>{visual}</a> : <Play slug={slug} cover />}
           {result && <small>{result}</small>}
-        </a>
+        </div>
       )}
     </div>
   </section>;
@@ -138,12 +156,12 @@ export function IndependentResearch() {
     <div className="researchGrid" id="engineering-research">
       {highlights.map(slug => {
         const item = investigations[slug];
-        return <a key={slug} id={slug} href={researchLink(slug)}>
-          <h3>{item.title} <Arrow /></h3>
+        return <div key={slug} id={slug}>
+          <a href={researchLink(slug)}><h3>{item.title} <Arrow /></h3></a>
           <p>{item.line}</p>
-          <div className="evidence">{item.chart}</div>
+          <div className="evidence"><a href={researchLink(slug)}>{item.chart}</a><Play slug={slug} /></div>
           {"note" in item && <small>{item.note}</small>}
-        </a>;
+        </div>;
       })}
     </div>
   </section>;
