@@ -30,8 +30,11 @@ if (import.meta.env.DEV) {
 
 function startDemos() {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const videos = root.querySelectorAll<HTMLVideoElement>(".demoLoop video, article .walkthrough video");
+  const videos = root.querySelectorAll<HTMLVideoElement>(".demoLoop video, .walkthrough video");
   for (const video of videos) {
+    video.defaultPlaybackRate = 1.15;
+    video.playbackRate = video.defaultPlaybackRate;
+    if (video.closest("dialog")) continue;
     video.muted = true;
     const preview = video.closest(".demoLoop");
     if (preview) {
