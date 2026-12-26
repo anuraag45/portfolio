@@ -188,7 +188,7 @@ const jobs = [
 export function Experience() {
   return (
     <section id="experience">
-      <h2>Experience</h2>
+      <h2>Where I’ve Been</h2>
       <ol className="career">
         {jobs.map(([dates, company, role, detail]) => (
           <li key={company}>

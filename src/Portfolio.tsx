@@ -96,7 +96,7 @@ const featured = [
 
 export function SelectedProjects() {
   return <section id="work">
-    <Heading title="Selected projects" index="projects" />
+    <Heading title="The Lineup" index="projects" />
     <div className="projects">
       {featured.map(({slug, line, result}) =>
         <div key={slug} className={slug}>
@@ -144,7 +144,7 @@ const highlights = ["cashback-verification", "webbench", "grounded-resume-tailor
 
 export function IndependentResearch() {
   return <section id="research">
-    <Heading title="Independent research" index="research" />
+    <Heading title="Down the Rabbit Hole" index="research" />
     <div className="notebook" id="engineering-research">
       {highlights.map((slug, index) => {
         const item = investigations[slug];
