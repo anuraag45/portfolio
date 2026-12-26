@@ -31,7 +31,7 @@ export function Walkthrough({slug}: {slug: string}) {
   if (!demos[slug]) return null;
   return <figure className="walkthrough">
     <video controls muted loop playsInline preload="none" width="1280" height="800"
-      poster={"/demos/"+slug+".jpg"} src={"/demos/"+slug+".mp4"}
+      src={"/demos/"+slug+".mp4"}
       aria-label={project(slug).name+" workflow"} aria-describedby={"summary-"+slug}>
       <track kind="captions" srcLang="en" label="English" src={"/demos/"+slug+".vtt"} />
     </video>
@@ -85,10 +85,10 @@ const featured = [
   },
   {
     slug: "aegiserp", line: "Approve AI-drafted purchases.",
-    visual: <picture>
-      <source media="(max-width: 478px), (min-width: 721px) and (max-width: 980px)" srcSet="/inventory-small.png" width="408" height="224" />
-      <img loading="lazy" src="/aegiserp.webp" width="1350" height="870" alt="Low inventory triggers purchase drafts that require confirmation." />
-    </picture>,
+    visual: <img loading="lazy" decoding="async" src="/aegiserp.webp" width="1350" height="870"
+      alt="AegisERP lists four low-stock parts and suggests purchase quantities." />,
+    caption: "The assistant drafts a purchase. You confirm it.",
+    result: "Stock changes only after receipt.",
   },
   {
     slug: "whatsapp-automation", line: "Switch languages mid-order.",
@@ -100,12 +100,15 @@ export function SelectedProjects() {
   return <section id="work">
     <Heading title="Selected projects" index="projects" />
     <div className="projects">
-      {featured.map(({slug, line, result, visual}) =>
+      {featured.map(({slug, line, result, visual, caption}) =>
         <div key={slug} className={slug}>
           <a href={"/work/"+slug+"/"}><h3>{project(slug).name} <Arrow /></h3></a>
           <p>{line}</p>
-          {visual ? <a className="scene" href={"/work/"+slug+"/"}>{visual}</a> : <Preview slug={slug} />}
-          {result && <small>{result}</small>}
+          {visual ? <a className="staticPreview" href={"/work/"+slug+"/"}>
+            {visual}
+            <span className="demoCaption">{caption}</span>
+          </a> : <Preview slug={slug} />}
+          <small>{result}</small>
         </div>
       )}
     </div>
@@ -114,17 +117,17 @@ export function SelectedProjects() {
 
 function Revision() {
   return <div className="revision">
-    <small>Illustration</small>
-    <div>Built APIs.</div>
-    <div>Built APIs <del>in Rust</del>.</div>
-    <small>Unsupported skill</small>
+    <div><small>Original</small><span>Built APIs.</span></div>
+    <div><small>Suggested edit</small><span>Built APIs <del>in Rust</del>.</span></div>
   </div>;
 }
 
 const investigations = {
   "cashback-verification": {
     title: study("cashback-verification").title, status: "Completed experiment",
-    line: "Verification eliminated wrong picks but added 16 unnecessary questions.",
+    line: "Does checking quotes improve card selection?",
+    caption: "Verification eliminated wrong picks but added 16 unnecessary questions.",
+    note: "Fields only · post-hoc replay",
     chart: <CashbackChart />,
   },
   webbench: {
@@ -135,7 +138,7 @@ const investigations = {
   "grounded-resume-tailoring": {
     title: study("grounded-resume-tailoring").title, status: "Ongoing protocol",
     line: "Can AI avoid inventing experience?",
-    chart: <Revision />, note: "30 draft pairs. Human review pending.",
+    chart: <Revision />, caption: "Illustration · The original never mentions Rust.", note: "30 draft pairs. Human review pending.",
   },
   tracepilot: {
     title: project("tracepilot").name, status: "Development results",
@@ -161,9 +164,12 @@ export function IndependentResearch() {
           <a href={researchLink(slug)}><h3>{item.title} <Arrow /></h3></a>
           <p>{item.line}</p>
           {"chart" in item
-            ? <div className="evidence"><a href={researchLink(slug)}>{item.chart}</a></div>
+            ? <a className="staticPreview" href={researchLink(slug)}>
+                {item.chart}
+                <span className="demoCaption">{item.caption}</span>
+              </a>
             : <Preview slug={slug} />}
-          {"note" in item && <small>{item.note}</small>}
+          <small>{item.note}</small>
         </div>;
       })}
     </div>

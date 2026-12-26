@@ -60,15 +60,13 @@ function Investigation({ study }: { study: Study }) {
 
 export function CashbackChart() {
   return <div className="matches">
-    <small>Matches · synthetic cases</small>
-    {["Direct", "Quote check", "Fields only*"].map((label, i) => (
-      <div className="resultLine" key={label}>
-        <span>{label}</span>
+    <strong>Matches on synthetic cases</strong>
+    {["Direct model", "Quote check", "Fields only"].map((label, i) => (
+      <div className="matchRow" key={label}>
+        <span>{label}</span><b>{metrics[0].counts[i]}/24</b>
         <div><i style={{width: metrics[0].counts[i] / 24 * 100 + "%"}} /></div>
-        <b>{metrics[0].counts[i]}/24</b>
       </div>
     ))}
-    <small>*Post-hoc replay</small>
   </div>;
 }
 
