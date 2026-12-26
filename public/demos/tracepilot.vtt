@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.520
+00:00:00.000 --> 00:00:04.186
 The dashed line marks the injected CPU fault.
 
-00:00:03.520 --> 00:00:06.520
-Scrub through recorded Redis disk activity.
+00:00:04.186 --> 00:00:07.211
+Scrub the recording to inspect Redis disk activity.
 
-00:00:06.520 --> 00:00:11.360
-Select a service to inspect its metrics and logs.
+00:00:07.211 --> 00:00:12.189
+Select checkout to inspect its metrics and logs.
 
-00:00:11.360 --> 00:00:16.280
-Compare the revised service ranks with the BARO baseline.
+00:00:12.189 --> 00:00:17.122
+Compare the service ranking with the original BARO order.
 
-00:00:16.280 --> 00:00:18.280
-Switch to a network delay incident.
+00:00:17.122 --> 00:00:19.110
+Switch to the Train Ticket network delay incident.
 
-00:00:18.280 --> 00:00:22.000
-Reranking showed no gain on development cases. Holdout pending.
+00:00:19.110 --> 00:00:22.117
+Reranking showed no development gain. Holdout pending.
