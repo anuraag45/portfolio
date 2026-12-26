@@ -125,25 +125,25 @@ function Revision() {
 const investigations = {
   "cashback-verification": {
     title: study("cashback-verification").title, status: "Completed experiment",
-    line: "Does checking quotes improve card selection?",
-    caption: "Verification eliminated wrong picks but added 16 unnecessary questions.",
-    note: "Fields only · post-hoc replay",
+    line: "Does checking quotes lead to better cashback picks?",
+    note: "Checking quotes eliminated wrong picks but led to 16 unnecessary questions.",
+    caption: "Fields only · Post-hoc replay on the same 24 cases.",
     chart: <CashbackChart />,
   },
   webbench: {
     title: project("webbench").name, status: "Completed synthetic benchmark",
-    line: "Same answers, less work?",
-    note: policies[0][1]+"/240 synthetic holdout tasks solved",
+    line: "Can agents solve as many tasks with less work?",
+    note: `Both policies solved ${policies[0][1]} of 240 synthetic holdout tasks. Selective verification used 840 modeled units instead of 1,440.`,
   },
   "grounded-resume-tailoring": {
     title: study("grounded-resume-tailoring").title, status: "Ongoing protocol",
-    line: "Can AI avoid inventing experience?",
-    chart: <Revision />, caption: "Illustration · The original never mentions Rust.", note: "30 draft pairs. Human review pending.",
+    line: "Can AI tailor a résumé without inventing experience?",
+    chart: <Revision />, caption: "Illustration · The draft adds a skill the source never mentions.", note: "I’m testing whether rewrites stay faithful to the source. All 30 draft pairs await human review.",
   },
   tracepilot: {
     title: project("tracepilot").name, status: "Development results",
-    line: "Better diagnoses with telemetry?",
-    note: "Rule-based reranking showed no development gains. Holdout pending.",
+    line: "Does more evidence improve incident diagnosis?",
+    note: "Rule-based reranking didn’t improve diagnoses on development cases. Holdout testing is pending.",
   },
   "customer-intelligence": {
     title: study("customer-intelligence").title, status: "Desk research",
@@ -157,19 +157,25 @@ const highlights = ["cashback-verification", "webbench", "grounded-resume-tailor
 export function IndependentResearch() {
   return <section id="research">
     <Heading title="Independent research" index="research" />
-    <div className="researchGrid" id="engineering-research">
-      {highlights.map(slug => {
+    <div className="notebook" id="engineering-research">
+      {highlights.map((slug, index) => {
         const item = investigations[slug];
-        return <div key={slug} id={slug}>
-          <a href={researchLink(slug)}><h3>{item.title} <Arrow /></h3></a>
-          <p>{item.line}</p>
+        const href = researchLink(slug);
+        return <div className="investigation" key={slug} id={slug}>
+          <div>
+            <small><span aria-hidden="true">{String(index + 1).padStart(2, "0")} / </span>{item.title}</small>
+            <h3>{item.line}</h3>
+            <p>{item.note}</p>
+            <a className="studyLink" href={href} aria-label={"View study: " + item.title}>
+              View study <Arrow />
+            </a>
+          </div>
           {"chart" in item
-            ? <a className="staticPreview" href={researchLink(slug)}>
+            ? <a className="staticPreview" href={href}>
                 {item.chart}
                 <span className="demoCaption">{item.caption}</span>
               </a>
             : <Preview slug={slug} />}
-          <small>{item.note}</small>
         </div>;
       })}
     </div>

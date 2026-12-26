@@ -189,16 +189,18 @@ export function Experience() {
   return (
     <section id="experience">
       <h2>Experience</h2>
-      {jobs.map(([dates, company, role, detail]) => (
-        <details key={company}>
-          <summary>
+      <ol className="career">
+        {jobs.map(([dates, company, role, detail]) => (
+          <li key={company}>
             <small>{dates}</small>
-            <strong>{company}</strong>
-            <span>{role}</span>
-          </summary>
-          <p>{detail}</p>
-        </details>
-      ))}
+            <div>
+              <h3>{company}</h3>
+              <strong>{role}</strong>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
