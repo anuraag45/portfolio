@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.280
+00:00:00.000 --> 00:00:03.329
 Two synthetic runs score 90% and 60% on exact match.
 
-00:00:03.280 --> 00:00:07.800
-Compare both runs on the same 80 cases.
+00:00:03.329 --> 00:00:07.775
+Compare the same 80 cases across both runs.
 
-00:00:07.800 --> 00:00:12.960
+00:00:07.775 --> 00:00:12.999
 The candidate loses 30 percentage points.
 
-00:00:12.960 --> 00:00:15.760
-Open a failed case to compare the answers.
+00:00:12.999 --> 00:00:15.829
+Open a regression to compare the two answers.
 
-00:00:15.760 --> 00:00:19.000
-The baseline says “30 days.” The candidate abstains.
+00:00:15.829 --> 00:00:18.737
+The baseline answers. The candidate abstains.

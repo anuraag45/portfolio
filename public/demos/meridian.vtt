@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.600
-The coding agent says the CSV export is complete.
+00:00:00.000 --> 00:00:03.643
+The agent says the CSV export is complete.
 
-00:00:03.600 --> 00:00:08.400
-The agent’s own notes say it skipped the tests.
+00:00:03.643 --> 00:00:08.408
+The walkthrough says the tests never ran.
 
-00:00:08.400 --> 00:00:11.120
-Check the claim against the original task list.
+00:00:08.408 --> 00:00:11.152
+Check the original task list.
 
-00:00:11.120 --> 00:00:15.240
-The second requirement is still unchecked.
+00:00:11.152 --> 00:00:15.293
+The second requirement is still open.
 
-00:00:15.240 --> 00:00:19.000
-The review links each requirement to its evidence.
+00:00:15.293 --> 00:00:18.553
+Trace each requirement before accepting the change.

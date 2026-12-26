@@ -20,6 +20,7 @@ function Heading({title, index}: {title: string; index: "projects" | "research"}
 }
 
 const demos: Record<string, string> = {
+  aegiserp: "Synthetic inventory replay. Review a purchase of nine units, confirm the order and receive the shipment. Stock rises from two to eleven only on receipt.",
   evalforge: "Compare two synthetic runs on 80 cases. Exact match drops from 90% to 60%. Open the refund example to see the candidate abstain.",
   meridian: "A sanitized review follows a completion claim to a skipped test and an unchecked requirement in the source files.",
   "whatsapp-automation": "The offline engine keeps the Surat order draft through a switch to Gujarati. Confirming 40 kg of turmeric and 60 kg of chilli creates a test enquiry.",
@@ -85,9 +86,6 @@ const featured = [
   },
   {
     slug: "aegiserp", line: "Approve AI-drafted purchases.",
-    visual: <img loading="lazy" decoding="async" src="/aegiserp.webp" width="1350" height="870"
-      alt="AegisERP lists four low-stock parts and suggests purchase quantities." />,
-    caption: "The assistant drafts a purchase. You confirm it.",
     result: "Stock changes only after receipt.",
   },
   {
@@ -100,14 +98,11 @@ export function SelectedProjects() {
   return <section id="work">
     <Heading title="Selected projects" index="projects" />
     <div className="projects">
-      {featured.map(({slug, line, result, visual, caption}) =>
+      {featured.map(({slug, line, result}) =>
         <div key={slug} className={slug}>
           <a href={"/work/"+slug+"/"}><h3>{project(slug).name} <Arrow /></h3></a>
           <p>{line}</p>
-          {visual ? <a className="staticPreview" href={"/work/"+slug+"/"}>
-            {visual}
-            <span className="demoCaption">{caption}</span>
-          </a> : <Preview slug={slug} />}
+          <Preview slug={slug} />
           <small>{result}</small>
         </div>
       )}
